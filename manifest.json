@@ -2,7 +2,7 @@
   "name": "نقاء - Naqaa | درع الحماية وتنظيف الروابط",
   "short_name": "نقاء Naqaa",
   "description": "أداة ذكية شاملة لفحص الخصوصية، تنظيف الروابط من أكواد التتبع، ومسح البيانات المخفية من الصور",
-  "start_url": "./index.html",
+ "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "background_color": "#060913",

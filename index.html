@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060913">
@@ -64,6 +64,34 @@
     }
     [hidden] { display: none !important; }
     .shell { width: min(1120px, calc(100% - 38px)); margin-inline: auto; }
+    #install-gate {
+      position: fixed; z-index: 100; inset: 0; padding: 22px;
+      display: grid; place-items: center; overflow-y: auto;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(32, 144, 116, .2), transparent 34rem),
+        radial-gradient(ellipse at 8% 85%, rgba(49, 73, 139, .16), transparent 30rem),
+        #060913;
+    }
+    .install-card {
+      width: min(460px, 100%); padding: clamp(24px, 5vw, 38px);
+      border-radius: 30px; text-align: center;
+      background: linear-gradient(140deg, rgba(22, 31, 49, .88), rgba(13, 19, 34, .84));
+      box-shadow: 0 28px 100px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06);
+      backdrop-filter: blur(20px);
+    }
+    .install-logo {
+      display: block; width: 88px; height: 88px; margin: 0 auto 18px;
+      object-fit: cover; border-radius: 20px;
+      box-shadow: 0 0 36px rgba(100,231,182,.2), 0 14px 36px rgba(0,0,0,.3);
+    }
+    .install-card h1 { margin: 0 0 10px; font-size: clamp(21px, 4vw, 28px); }
+    .install-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .install-actions { display: grid; gap: 10px; margin-top: 23px; }
+    .install-actions .btn { min-height: 48px; }
+    #install-gate-status { min-height: 20px; margin-top: 14px; color: var(--emerald); font-size: 11px; }
+    #install-instructions h2 { margin: 0 0 8px; font-size: 17px; }
+    #install-instructions ol { margin: 12px 0; padding-inline-start: 22px; color: #c4cfdf; font-size: 12px; }
+    #install-instructions li + li { margin-top: 6px; }
     .topbar { height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .brand { display: inline-flex; gap: 12px; align-items: center; color: var(--text); text-decoration: none; }
     .brand-logo {
@@ -105,51 +133,6 @@
     .eyebrow { color: var(--emerald); font-size: 11px; font-weight: 750; letter-spacing: .6px; }
     h1 { margin: 6px 0; font-size: clamp(26px, 4vw, 39px); line-height: 1.25; letter-spacing: -.5px; }
     .intro p { color: var(--muted); margin: 0; font-size: 13px; }
-    .hero-panel {
-      position: relative; overflow: hidden; min-height: 350px; padding: 28px;
-      display: grid; justify-items: center; align-content: center; gap: 12px;
-      border-radius: 34px;
-      background: radial-gradient(ellipse at 50% 56%, rgba(32, 144, 116, .14), transparent 43%),
-        linear-gradient(135deg, rgba(22, 31, 49, .72), rgba(13, 19, 34, .68));
-      box-shadow: 0 26px 90px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.045);
-      text-align: center;
-    }
-    .hero-panel:before, .hero-panel:after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
-    .hero-panel:before { width: 250px; height: 250px; border: 1px solid rgba(104, 234, 185, .055); }
-    .hero-panel:after { width: 320px; height: 320px; border: 1px solid rgba(104, 234, 185, .035); }
-    .hero-kicker { color: #aab8ca; font-size: 12px; z-index: 1; }
-    .orb-wrap { position: relative; z-index: 1; width: 220px; height: 220px; display: grid; place-items: center; }
-    .orb-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
-    .orb-track, .orb-progress { fill: none; stroke-width: 2.4; }
-    .orb-track { stroke: rgba(145, 183, 181, .12); }
-    .orb-progress { stroke: var(--emerald); stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; filter: drop-shadow(0 0 8px rgba(100,231,182,.68)); transition: stroke-dashoffset .2s linear; }
-    .orb-button {
-      position: relative; width: 174px; height: 174px; border: 1px solid rgba(116, 241, 197, .2);
-      border-radius: 50%; display: grid; place-content: center; gap: 2px;
-      color: #e6fff6; cursor: pointer;
-      background: radial-gradient(circle at 42% 31%, rgba(88, 232, 179, .25), rgba(31, 94, 84, .25) 44%, rgba(14, 28, 43, .95) 76%);
-      box-shadow: inset 0 0 35px rgba(78, 218, 164, .14), 0 0 0 10px rgba(99, 224, 178, .025), 0 0 60px rgba(49, 207, 152, .18);
-      animation: orbBreath 3.2s ease-in-out infinite;
-      font-size: 13px; font-weight: 800;
-    }
-    .orb-button .orb-symbol { display: block; width: 23px; height: 23px; margin: auto; color: var(--emerald); }
-    .orb-symbol svg { display: block; width: 100%; height: 100%; }
-    .orb-button .orb-caption { color: #94aea8; font-size: 10px; font-weight: 550; }
-    .orb-button:disabled { cursor: progress; }
-    @keyframes orbBreath { 50% { box-shadow: inset 0 0 42px rgba(78,218,164,.2), 0 0 0 15px rgba(99,224,178,.035), 0 0 72px rgba(49,207,152,.25); } }
-    .scanning .orb-button { animation-duration: .9s; }
-    .scan-subtitle { max-width: 430px; color: var(--muted); font-size: 11px; z-index: 1; }
-    .scan-summary { margin-top: 20px; }
-    .score-panel {
-      padding: 21px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-      border-radius: var(--radius); background: linear-gradient(120deg, rgba(20, 42, 48, .76), rgba(20, 26, 43, .66));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
-    }
-    .score-label { color: var(--muted); font-size: 11px; }
-    .score-value { color: var(--emerald); font-size: clamp(38px, 7vw, 56px); font-weight: 850; line-height: 1.05; letter-spacing: -2px; }
-    .score-value small { color: #b5c5d5; font-size: 14px; letter-spacing: 0; }
-    .score-caption { color: #c1d2d4; font-size: 12px; margin-top: 5px; }
-    .score-badge { width: 54px; height: 54px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 18px; color: var(--emerald); background: rgba(69, 211, 159, .09); font-size: 24px; }
     .bento-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .tile {
       min-width: 0; padding: 17px; border-radius: 21px;
@@ -173,13 +156,6 @@
     .tile-state.danger { color: var(--coral); }
     .tile-state.unknown { color: #9da9bb; }
     .tile-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-    .permission-list { display: grid; gap: 8px; }
-    .permission-row { display: flex; justify-content: space-between; gap: 8px; color: #becadb; font-size: 10px; }
-    .permission-row strong { color: var(--emerald); font-size: 10px; font-weight: 650; }
-    .permission-row strong.warn { color: var(--amber); }
-    .permission-row strong.danger { color: var(--coral); }
-    .repair-row { margin-top: 15px; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); }
-    .repair-note { color: var(--muted); font-size: 10px; }
     .duplicate-tools { margin-top: 11px; }
     .duplicate-tools summary { width: fit-content; color: #99aec4; cursor: pointer; font-size: 10px; }
     .duplicate-tools p { color: var(--muted); font-size: 10px; }
@@ -261,7 +237,8 @@
     .dialog p { color: var(--muted); font-size: 11px; margin: 0; }
     .dialog-x { display: flex; justify-content: flex-end; margin: -7px -7px 0; }
     .dialog-x button { border: 0; padding: 4px 10px; color: #aeb9ca; background: transparent; cursor: pointer; font-size: 19px; }
-    .count-number { width: 43px; height: 43px; margin: 14px auto 10px; display: grid; place-items: center; border-radius: 50%; color: var(--emerald); background: rgba(100,231,182,.09); box-shadow: inset 0 0 0 1px rgba(100,231,182,.18); font-size: 20px; font-weight: 800; }
+    .busy-indicator { width: 38px; height: 38px; margin: 15px auto 10px; border: 2px solid rgba(100,231,182,.15); border-top-color: var(--emerald); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .ad-interstitial { min-height: 90px; margin: 12px 0; padding: 13px; border-radius: 15px; color: #a6b5c5; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(190,207,240,.07); text-align: center; font-size: 10px; }
     .dialog-status { min-height: 18px; color: var(--muted); text-align: center; font-size: 10px; }
     .confirm-check { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0; color: #bdcad9; font-size: 10px; }
@@ -275,16 +252,11 @@
       .top-actions { gap: 6px; }
       .main { padding-top: 12px; }
       .intro { margin-bottom: 16px; }
-      .hero-panel { min-height: 310px; padding: 20px 14px; border-radius: 27px; }
-      .orb-wrap { width: 198px; height: 198px; }
-      .orb-button { width: 158px; height: 158px; }
-      .score-panel { padding: 17px; }
       .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
       .tile { padding: 14px; border-radius: 18px; }
       .tile.span-2, .tile.span-3 { grid-column: span 1; }
       .tile.span-6 { grid-column: span 2; }
       .image-meta { grid-template-columns: 1fr; }
-      .repair-row { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 390px) {
       .brand { gap: 7px; }
@@ -301,6 +273,26 @@
   </style>
 </head>
 <body>
+  <section id="install-gate" aria-labelledby="install-gate-title">
+    <div class="install-card">
+      <img class="install-logo" src="logo.png" alt="شعار نقاء" width="88" height="88">
+      <div class="eyebrow">نَـقَـاء | مساحة أمانك الرقمي</div>
+      <h1 id="install-gate-title">يرجى تثبيت تطبيق نَـقَـاء للبدء في الاستخدام</h1>
+      <p>ثبّت التطبيق للوصول إلى أدوات التنظيف والفحص المحلية.</p>
+      <div class="install-actions">
+        <button class="btn btn-primary" id="install-now" type="button">تثبيت التطبيق الفوري على جهازك</button>
+        <a class="btn btn-soft" href="./download.html">تحميل نسخة الأندرويد (.apk) أو الويندوز</a>
+      </div>
+      <div id="install-gate-status" role="status" aria-live="polite"></div>
+    </div>
+    <dialog class="dialog" id="install-instructions" aria-labelledby="install-instructions-title">
+      <h2 id="install-instructions-title">تثبيت نَـقَـاء من المتصفح</h2>
+      <p>اضغط على قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+      <div class="action-row"><form method="dialog"><button class="btn btn-primary" value="close">حسناً</button></form></div>
+    </dialog>
+  </section>
+
+  <div id="app-shell" hidden>
   <header class="shell topbar">
     <a class="brand" href="#" aria-label="نقاء">
       <img class="brand-logo" src="logo.png" alt="شعار نقاء" width="44" height="44">
@@ -316,87 +308,52 @@
     <section class="screen active" id="screen-home" aria-labelledby="home-title">
       <div class="intro">
         <div class="eyebrow">مساحة أمان رقمية خاصة بك</div>
-        <h1 id="home-title">كل شيء أنقى، بنظرة واحدة</h1>
-        <p>فحص محلي سريع، دون رفع ملفاتك أو قراءة بياناتك خارج ما توافق عليه.</p>
+        <h1 id="home-title">لوحة أدوات نَـقَـاء</h1>
+        <p>إحصاءات مبنية على ما نظّفته فعلياً؛ ملفاتك تُعالج محلياً على جهازك.</p>
       </div>
-      <section class="hero-panel" aria-label="الفحص الشامل">
-        <div class="hero-kicker" id="scan-kicker">جاهز لفحص مؤشرات الأمان على جهازك</div>
-        <div class="orb-wrap" id="orb-wrap">
-          <svg class="orb-ring" viewBox="0 0 220 220" aria-hidden="true">
-            <circle class="orb-track" cx="110" cy="110" r="100"></circle>
-            <circle class="orb-progress" id="orb-progress" cx="110" cy="110" r="100"></circle>
-          </svg>
-          <button class="orb-button" id="scan-all" type="button" aria-label="فحص شامل الآن">
-            <span class="orb-symbol" id="orb-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v5.6c0 4.8-3.1 8.1-8 9.9-4.9-1.8-8-5.1-8-9.9V6l8-3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.3 12.2 2.4 2.4 5-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span id="orb-label">فحص شامل الآن</span>
-            <span class="orb-caption" id="orb-caption">٥ فحوص · نحو ٣ ثوانٍ</span>
-          </button>
-        </div>
-        <div class="scan-subtitle" id="scan-subtitle">يبدأ فحص الحافظة بإذن المتصفح عند الضغط؛ لا تُعدّل الحافظة تلقائياً.</div>
-      </section>
-
-      <section class="scan-summary" id="scan-summary" hidden aria-live="polite">
-        <div class="score-panel">
-          <div>
-            <div class="score-label">مؤشر الأمان المحلي التقريبي</div>
-            <div class="score-value"><span id="score-number">—</span><small>٪ نقي</small></div>
-            <div class="score-caption" id="score-caption">تقدير إرشادي ضمن ما يتيحه المتصفح.</div>
+      <div class="bento-grid" aria-label="إحصاءات وأدوات نَـقَـاء">
+        <article class="tile span-2">
+          <div class="tile-head"><span class="tile-icon green" aria-hidden="true">⌁</span><h2>روابط منقّاة</h2></div>
+          <div class="tile-value" id="stats-links">0</div>
+          <div class="tile-detail">عمليات تنظيف مكتملة على هذا الجهاز.</div>
+        </article>
+        <article class="tile span-2">
+          <div class="tile-head"><span class="tile-icon green" aria-hidden="true">▧</span><h2>صور مطهّرة</h2></div>
+          <div class="tile-value" id="stats-images">0</div>
+          <div class="tile-detail">صور أُعيد ترميزها محلياً بنجاح.</div>
+        </article>
+        <article class="tile span-2">
+          <div class="tile-head"><span class="tile-icon amber" aria-hidden="true">▤</span><h2>مساحة محررة</h2></div>
+          <div class="tile-value" id="stats-space">0.00 ميغابايت</div>
+          <div class="tile-detail">حجم الملفات المكررة التي حُذفت فعلياً.</div>
+        </article>
+        <article class="tile span-6" id="duplicate-tile">
+          <div class="tile-head"><span class="tile-icon green" aria-hidden="true">▤</span><h2>مُنظّف الملفات والصور المكررة</h2></div>
+          <div class="tile-detail">على متصفحات تدعم اختيار المجلد، افحص حتى 500 ملف (250 ميغابايت) ببصمة SHA-256. لن يُحذف شيء دون تحديدك وتأكيدك، وتُحفظ نسخة من كل مجموعة.</div>
+          <div class="action-row">
+            <button class="btn btn-soft btn-small" id="duplicate-scan" type="button">اختيار مجلد وفحصه</button>
+            <button class="btn btn-primary btn-small" id="duplicate-delete" type="button" hidden>حذف النسخ المكررة وتحرير المساحة</button>
           </div>
-          <div class="score-badge" id="score-icon" aria-hidden="true">✓</div>
-        </div>
-        <div class="bento-grid">
-          <article class="tile span-2" id="storage-tile">
-            <div class="tile-head"><span class="tile-icon green">▤</span><h2>المساحة المحلية</h2></div>
-            <div class="tile-value" id="storage-value">—</div>
-            <div class="tile-detail" id="storage-detail">نحسب بيانات نقاء المؤقتة فقط.</div>
-            <span class="tile-state unknown" id="storage-state">بانتظار الفحص</span>
-            <div class="tile-actions"><button class="btn btn-soft btn-small" id="storage-clear" type="button">تحرير المساحة الآن</button></div>
-          </article>
-          <article class="tile span-2" id="clipboard-tile">
-            <div class="tile-head"><span class="tile-icon amber">▣</span><h2>حارس الحافظة</h2></div>
-            <div class="tile-value" id="clipboard-value">—</div>
-            <div class="tile-detail" id="clipboard-detail">قراءة اختيارية من الحافظة عند بدء الفحص.</div>
-            <span class="tile-state unknown" id="clipboard-state">بانتظار الفحص</span>
-            <div class="tile-actions"><button class="btn btn-soft btn-small" id="clipboard-clean" type="button" hidden>نسخ الرابط المنقّى للحافظة</button></div>
-          </article>
-          <article class="tile span-2" id="network-tile">
-            <div class="tile-head"><span class="tile-icon">⌁</span><h2>الشبكة والهوية</h2></div>
-            <div class="tile-value" id="network-value">—</div>
-            <div class="tile-detail" id="network-detail">HTTPS ووقت الاستجابة ومرشحات WebRTC.</div>
-            <span class="tile-state unknown" id="network-state">بانتظار الفحص</span>
-          </article>
-          <article class="tile span-3" id="permissions-tile">
-            <div class="tile-head"><span class="tile-icon amber">◉</span><h2>الصلاحيات النشطة</h2></div>
-            <div class="permission-list">
-              <div class="permission-row"><span>الكاميرا</span><strong id="permission-camera">—</strong></div>
-              <div class="permission-row"><span>الميكروفون</span><strong id="permission-microphone">—</strong></div>
-              <div class="permission-row"><span>الموقع</span><strong id="permission-location">—</strong></div>
-            </div>
-          </article>
-          <article class="tile span-3" id="system-tile">
-            <div class="tile-head"><span class="tile-icon">⌘</span><h2>وضع المتصفح</h2></div>
-            <div class="tile-value" id="system-platform">—</div>
-            <div class="tile-detail" id="system-detail">إشارة الخصوصية وإصدار المحرك.</div>
-            <span class="tile-state unknown" id="system-state">بانتظار الفحص</span>
-          </article>
-          <article class="tile span-6">
-            <div class="repair-row">
-              <div>
-                <h3>إصلاحات آمنة ومحدودة</h3>
-                <div class="repair-note">يمسح سجل نقاء فقط ويحافظ على ملفات التطبيق للعمل دون إنترنت.</div>
-              </div>
-              <button class="btn btn-primary" id="repair-all" type="button" disabled>تنظيف وإصلاح الكل بضغطة واحدة</button>
-            </div>
-            <details class="duplicate-tools">
-              <summary>تنظيف مجلد إضافي من الملفات المكررة</summary>
-              <p>اختر مجلداً يدوياً. تُحسب البصمات محلياً؛ لا يُحذف أي ملف قبل تأكيد منفصل منك.</p>
-              <div class="action-row"><button class="btn btn-soft btn-small" id="duplicate-scan" type="button">اختيار مجلد وفحصه</button><button class="btn btn-soft btn-small" id="duplicate-delete" type="button" hidden>حذف النسخ الزائدة المحددة بعد التأكيد</button></div>
-              <div class="duplicate-output" id="duplicate-output" aria-live="polite"></div>
-            </details>
-          </article>
-        </div>
-        <p class="notice"><strong>حدود المتصفح:</strong> لا تستطيع صفحة ويب التحقق من تحديث النظام أو إلغاء أذونات الموقع نيابةً عنك. مؤشر النقاء تقديري وليس تدقيقاً أمنياً شاملاً.</p>
-      </section>
+          <div class="tile-detail" id="duplicate-summary" role="status" aria-live="polite">لم يُجرَ فحص مجلد بعد.</div>
+          <div class="duplicate-output" id="duplicate-output" aria-live="polite"></div>
+        </article>
+        <article class="tile span-3">
+          <div class="tile-head"><span class="tile-icon">⌁</span><h2>مُعقّم الروابط الذكي</h2></div>
+          <div class="tile-detail">إزالة معاملات التتبع وفحص مؤشرات النطاق قبل فتحه.</div>
+          <div class="tile-actions"><button class="btn btn-soft btn-small" data-open-screen="tools" data-focus-target="url-input" type="button">تنقية رابط</button></div>
+        </article>
+        <article class="tile span-3">
+          <div class="tile-head"><span class="tile-icon green">▧</span><h2>ممحاة بيانات الصور</h2></div>
+          <div class="tile-detail">كشف بيانات EXIF وإعادة ترميز الصورة لإزالة البيانات المدعومة.</div>
+          <div class="tile-actions"><button class="btn btn-soft btn-small" data-open-screen="tools" data-focus-target="image-input" type="button">تطهير صورة</button></div>
+        </article>
+        <article class="tile span-6">
+          <div class="tile-head"><span class="tile-icon amber">⌕</span><h2>كاشف رسائل الاحتيال</h2></div>
+          <div class="tile-detail">تحليل محلي للكلمات الدالة على الاستعجال أو طلب بيانات حساسة.</div>
+          <div class="tile-actions"><button class="btn btn-soft btn-small" data-open-screen="advisor" data-focus-target="message-input" type="button">تحليل رسالة</button></div>
+        </article>
+      </div>
+      <p class="notice">تُحدّث الإحصاءات عند نجاح التنقية أو إعادة الترميز أو حذف الملفات. يعمل الفحص على الملفات التي تختارها فقط.</p>
     </section>
 
     <section class="screen" id="screen-tools" aria-labelledby="tools-title" hidden>
@@ -445,7 +402,7 @@
           <div class="notice">الصورة لا تغادر جهازك. إعادة الترميز تحذف بيانات EXIF المدعومة، لكنها لا تضمن إزالة كل صيغة بيانات وصفية ممكنة.</div>
         </section>
         <section class="glass-panel">
-          <div class="panel-heading"><div><h2>سجل التنقية</h2><p>يبقى في تخزين نقاء المحلي، ويمكن مسحه من الفحص الشامل.</p></div><div class="panel-icon">◷</div></div>
+          <div class="panel-heading"><div><h2>سجل التنقية</h2><p>يبقى محفوظاً محلياً على هذا الجهاز.</p></div><div class="panel-icon">◷</div></div>
           <div class="tile-detail" id="tracker-count">0 متتبعات أزيلت</div>
         </section>
       </div>
@@ -478,10 +435,10 @@
   <aside class="shell ad-banner" id="ad-banner" hidden aria-label="مساحة إعلانية">
     <div><span class="ad-label">مساحة إعلانية</span><strong>بانر مرن — موضع جاهز لمزود إعلانات متوافق</strong><div>أضف تكامل AdSense بعد إعداد الموافقة وسياسة الخصوصية؛ تطبيقات AdMob/Unity تحتاج غلافاً أصلياً.</div></div>
   </aside>
-  <footer class="shell">نَـقَـاء — الفحص محلي افتراضياً؛ الإرسال الخارجي بموافقتك · النتيجة تقديرية</footer>
+  <footer class="shell">نَـقَـاء — التنقية محلية افتراضياً؛ تُعرض الإحصاءات للعمليات المنجزة فقط.</footer>
 
   <nav class="dock" aria-label="التنقل الرئيسي">
-    <button class="dock-item" data-screen="home" aria-current="page" type="button"><span class="dock-icon">◉</span><span class="dock-label">الفحص الشامل</span></button>
+    <button class="dock-item" data-screen="home" aria-current="page" type="button"><span class="dock-icon">▦</span><span class="dock-label">لوحة الأدوات</span></button>
     <button class="dock-item" data-screen="tools" type="button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 4.8l-1.7 1.7"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 13 19.2l1.7-1.7"/></svg></span><span class="dock-label">مُعقّم الروابط والصور</span></button>
     <button class="dock-item" data-screen="advisor" type="button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 5 5M10.8 8v3.4m0 2.5h.01"/></svg></span><span class="dock-label">كاشف الاحتيال</span></button>
   </nav>
@@ -490,7 +447,7 @@
     <div class="dialog-x"><form method="dialog"><button aria-label="إغلاق" value="close">×</button></form></div>
     <h2 id="sponsor-title">الفحص السحابي المدعوم</h2>
     <p id="sponsor-copy">جارٍ جلب المؤشرات من الخدمات التي اخترتها.</p>
-    <div class="count-number" id="sponsor-count" aria-live="polite">3</div>
+    <div class="busy-indicator" aria-hidden="true"></div>
     <!-- AD_SLOT_INTERSTITIAL -->
     <div class="ad-interstitial" id="interstitial-ad" hidden>
       <span class="ad-label">مساحة مدعومة</span>
@@ -500,33 +457,80 @@
     <div class="dialog-status" id="sponsor-status" aria-live="polite">جارٍ الاتصال بالخدمات المختارة…</div>
   </dialog>
 
-  <dialog class="dialog" id="repair-dialog" aria-labelledby="repair-title">
-    <div class="dialog-x"><form method="dialog"><button aria-label="إغلاق" value="close">×</button></form></div>
-    <h2 id="repair-title">تنظيف البيانات التي يملكها نقاء</h2>
-    <p>سيُمسح سجل التنقية والعداد المؤقت. سيبقى مخزن التطبيق الأساسي كي يظل نقاء متاحاً دون إنترنت.</p>
-    <label class="confirm-check" id="clipboard-confirm-row" hidden><input type="checkbox" id="confirm-clipboard"><span>استبدال محتوى الحافظة بالرابط المنقّى الذي رُصد في آخر فحص.</span></label>
-    <div class="action-row"><button class="btn btn-primary" id="confirm-repair" type="button">تأكيد التنظيف</button><button class="btn btn-soft" id="cancel-repair" type="button">إلغاء</button></div>
-    <p class="confirm-result" id="repair-result" aria-live="polite"></p>
-  </dialog>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script>
     "use strict";
+    const DEV_PREVIEW = false; // غيّره مؤقتاً إلى true لمعاينة التطبيق في المتصفح.
     (() => {
       const $ = (selector) => document.querySelector(selector);
+      const isInstalled = window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone === true
+        || document.referrer.includes("android-app://");
+      let installPrompt = null;
+      const manifest = {
+        name: "نَـقَـاء | مساحة أمانك الرقمي",
+        short_name: "نقاء",
+        lang: "ar",
+        dir: "rtl",
+        start_url: new URL("./index.html", location.href).href,
+        scope: new URL("./", location.href).href,
+        display: "standalone",
+        background_color: "#060913",
+        theme_color: "#060913",
+        icons: [{ src: new URL("./logo.png", location.href).href, sizes: "1024x1024", type: "image/png", purpose: "any" }]
+      };
+      const manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      $("#app-manifest").href = manifestUrl;
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("تعذر تسجيل Service Worker:", error));
+      }
+      function showInstallInstructions() {
+        const dialog = $("#install-instructions");
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else window.alert("اضغط على قائمة المتصفح ⋮ ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");
+      }
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+      });
+      $("#install-now").addEventListener("click", async () => {
+        if (!installPrompt) {
+          showInstallInstructions();
+          return;
+        }
+        const promptEvent = installPrompt;
+        installPrompt = null;
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          $("#install-gate-status").textContent = choice.outcome === "accepted"
+            ? "اكتمل التثبيت؛ افتح نَـقَـاء من أيقونته للبدء."
+            : "لم يكتمل التثبيت؛ يمكنك المحاولة مجدداً أو اتباع التعليمات.";
+        } catch (error) {
+          console.warn("تعذر عرض مطالبة التثبيت:", error);
+          $("#install-gate-status").textContent = "تعذر بدء التثبيت المباشر؛ اتبع تعليمات قائمة المتصفح.";
+          showInstallInstructions();
+        }
+      });
+      const gated = !DEV_PREVIEW && !isInstalled;
+      $("#install-gate").hidden = !gated;
+      $("#app-shell").hidden = gated;
+      if (gated) return;
+      $("#download-button").hidden = isInstalled;
+
       const exactTrackers = new Set(["fbclid","gclid","dclid","msclkid","ttclid","twclid","yclid","igshid","mc_cid","mc_eid","ref_src","ref_url","_hsenc","_hsmi","vero_id","oly_anon_id","oly_enc_id","mkt_tok","s_cid","scid","gad_source","gbraid","wbraid","srsltid","epik","_gl"]);
       const trackerPrefixes = ["utm_","vero_","oly_","ga_","_ga","pk_"];
       const shorteners = new Set(["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd","buff.ly","cutt.ly","rb.gy","tiny.cc","rebrand.ly","shorturl.at","tiny.one","t.ly","lnkd.in","v.gd","soo.gd","s.id","adf.ly"]);
       const state = {
-        scan: null,
         cleanUrl: "",
         cleanLinkRisk: false,
         imageBlob: null,
         imageUrl: "",
-        clipboardCandidate: null,
         history: readHistory(),
         trackerTotal: readTrackerTotal(),
+        stats: readStats(),
         duplicateCandidates: []
       };
       let toastTimer;
@@ -559,6 +563,39 @@
         }
       }
 
+      function readStats() {
+        const fallbackLinks = readHistory().length;
+        try {
+          const value = JSON.parse(localStorage.getItem("naqaa-stats") || "{}");
+          const count = (item, fallback) => Number.isSafeInteger(item) && item >= 0 ? item : fallback;
+          return {
+            linksCleaned: count(value.linksCleaned, fallbackLinks),
+            imagesCleaned: count(value.imagesCleaned, 0),
+            freedBytes: Number.isSafeInteger(value.freedBytes) && value.freedBytes >= 0 ? value.freedBytes : 0
+          };
+        } catch (error) {
+          console.warn("تعذر قراءة إحصاءات نقاء:", error);
+          return { linksCleaned: fallbackLinks, imagesCleaned: 0, freedBytes: 0 };
+        }
+      }
+
+      function formatMegabytes(bytes) {
+        const amount = bytes / (1024 * 1024);
+        return (amount > 0 && amount < .01 ? "<0.01" : amount.toFixed(2)) + " ميغابايت";
+      }
+
+      function renderDashboardStats() {
+        $("#stats-links").textContent = String(state.stats.linksCleaned);
+        $("#stats-images").textContent = String(state.stats.imagesCleaned);
+        $("#stats-space").textContent = formatMegabytes(state.stats.freedBytes);
+      }
+
+      function persistStats() {
+        renderDashboardStats();
+        try { localStorage.setItem("naqaa-stats", JSON.stringify(state.stats)); }
+        catch (error) { console.warn("تعذر حفظ إحصاءات نقاء:", error); }
+      }
+
       function updateConnectivity() {
         const online = navigator.onLine;
         const badge = $("#connection-state");
@@ -573,20 +610,24 @@
       window.addEventListener("online", updateConnectivity);
       window.addEventListener("offline", updateConnectivity);
 
-      document.querySelectorAll(".dock-item").forEach((button) => {
-        button.addEventListener("click", () => {
-          const target = button.dataset.screen;
-          document.querySelectorAll(".dock-item").forEach((item) => {
-            if (item === button) item.setAttribute("aria-current", "page");
-            else item.removeAttribute("aria-current");
-          });
-          document.querySelectorAll(".screen").forEach((screen) => {
-            const active = screen.id === "screen-" + target;
-            screen.classList.toggle("active", active);
-            screen.hidden = !active;
-          });
-          window.scrollTo({ top: 0, behavior: "smooth" });
+      function activateScreen(target, focusTarget) {
+        document.querySelectorAll(".dock-item").forEach((item) => {
+          if (item.dataset.screen === target) item.setAttribute("aria-current", "page");
+          else item.removeAttribute("aria-current");
         });
+        document.querySelectorAll(".screen").forEach((screen) => {
+          const active = screen.id === "screen-" + target;
+          screen.classList.toggle("active", active);
+          screen.hidden = !active;
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (focusTarget) document.getElementById(focusTarget).focus({ preventScroll: true });
+      }
+      document.querySelectorAll(".dock-item").forEach((button) => {
+        button.addEventListener("click", () => activateScreen(button.dataset.screen));
+      });
+      document.querySelectorAll("[data-open-screen]").forEach((button) => {
+        button.addEventListener("click", () => activateScreen(button.dataset.openScreen, button.dataset.focusTarget));
       });
 
       function decodeLink(value) {
@@ -678,10 +719,12 @@
         state.trackerTotal += result.removed;
         state.history.unshift({ url: result.url, removed: result.removed, time: Date.now() });
         state.history = state.history.slice(0, 6);
+        state.stats.linksCleaned += 1;
         try {
           localStorage.setItem("naqaa-history", JSON.stringify(state.history));
           localStorage.setItem("naqaa-tracker-total", String(state.trackerTotal));
         } catch (error) { console.warn("تعذر حفظ سجل التنقية:", error); }
+        persistStats();
         renderHistory();
       }
 
@@ -791,22 +834,14 @@
         $("#cloud-link-scan").disabled = true;
         const dialog = $("#sponsor-dialog");
         $("#sponsor-copy").textContent = "جارٍ جلب مؤشرات الرابط من الخدمات التي اخترتها.";
-        $("#sponsor-count").textContent = "3";
+        $("#sponsor-status").textContent = "جارٍ الاتصال بالخدمات المختارة…";
         $("#interstitial-ad").hidden = !navigator.onLine;
         if (!dialog.open) dialog.showModal();
-        let count = 3;
-        const interval = setInterval(() => {
-          count = Math.max(0, count - 1);
-          $("#sponsor-count").textContent = String(count);
-          $("#sponsor-status").textContent = count ? "جارٍ الاتصال بالخدمات الأمنية…" : "جارٍ إنهاء الفحص…";
-        }, 1000);
         try {
-          const [outcome] = await Promise.all([cloudScan(initial), new Promise((resolve) => setTimeout(resolve, 3000))]);
-          clearInterval(interval);
+          const outcome = await cloudScan(initial);
           if (dialog.open) dialog.close();
           renderLineResult(outcome.result, outcome.warnings);
         } catch (error) {
-          clearInterval(interval);
           if (dialog.open) dialog.close();
           notify(error.message || "تعذر إكمال الفحص السحابي.");
         } finally { $("#cloud-link-scan").disabled = false; }
@@ -957,6 +992,8 @@
           $("#image-preview").src = state.imageUrl;
           $("#image-preview").classList.add("show");
           $("#download-image").disabled = false;
+          state.stats.imagesCleaned += 1;
+          persistStats();
           notify("أُعيد ترميز الصورة على جهازك.");
         } catch (error) { notify(error.message || "تعذرت معالجة الصورة."); }
       });
@@ -996,332 +1033,6 @@
         $("#advisor-result").classList.remove("show");
       });
 
-      function withTimeout(promise, milliseconds, fallback) {
-        return Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(fallback), milliseconds))]);
-      }
-
-      function storageBytes(storage) {
-        let bytes = 0;
-        try {
-          for (let index = 0; index < storage.length; index += 1) {
-            const key = storage.key(index);
-            if (key && key.startsWith("naqaa-")) bytes += 2 * (key.length + (storage.getItem(key) || "").length);
-          }
-        } catch (_) {}
-        return bytes;
-      }
-
-      async function measureManagedCache() {
-        if (!("caches" in window)) return 0;
-        let total = 0;
-        const names = (await caches.keys()).filter((name) => name.startsWith("naqaa-"));
-        let entriesSeen = 0;
-        for (const name of names) {
-          const cache = await caches.open(name);
-          const requests = await cache.keys();
-          for (const request of requests) {
-            if (++entriesSeen > 80) return total;
-            try {
-              const response = await withTimeout(cache.match(request).then((item) => item ? item.clone().blob().then((blob) => blob.size) : 0), 500, 0);
-              total += response;
-            } catch (_) {}
-          }
-        }
-        return total;
-      }
-
-      async function inspectStorage() {
-        let local = 0, session = 0;
-        try { local = storageBytes(window.localStorage); } catch (_) {}
-        try { session = storageBytes(window.sessionStorage); } catch (_) {}
-        const cache = await withTimeout(measureManagedCache().catch(() => 0), 1200, 0);
-        let originUsage = null;
-        if (navigator.storage && navigator.storage.estimate) {
-          try {
-            const estimate = await navigator.storage.estimate();
-            originUsage = Number.isFinite(estimate.usage) ? estimate.usage : null;
-          } catch (_) {}
-        }
-        return { local, session, cache, originUsage };
-      }
-
-      function formatBytes(value) {
-        if (value < 1024) return value + " بايت";
-        if (value < 1024 * 1024) return (value / 1024).toFixed(1) + " كيلوبايت";
-        return (value / (1024 * 1024)).toFixed(2) + " ميغابايت";
-      }
-
-      function inspectLinkText(text) {
-        if (!text || text.length > 4096) return null;
-        try { return cleanLink(text); } catch (_) { return null; }
-      }
-
-      async function inspectClipboard() {
-        if (!navigator.clipboard || !navigator.clipboard.readText) return { state: "غير متاح", detail: "يتطلب اتصالاً آمناً وإذن الحافظة.", link: null };
-        try {
-          const text = await withTimeout(navigator.clipboard.readText(), 800, null);
-          if (text === null) return { state: "انتهت مهلة الإذن", detail: "يمكنك فحص الحافظة يدوياً لاحقاً.", link: null };
-          const link = inspectLinkText(text.trim());
-          if (!link) return { state: "لا يوجد رابط", detail: "لم تُحفظ محتويات الحافظة.", link: null };
-          const requiresClean = link.removed > 0;
-          const risky = link.risks.length > 0;
-          return {
-            state: risky ? "تحقق قبل الاستخدام" : requiresClean ? "عُثر على تتبع" : "الرابط يبدو منقّى",
-            detail: risky ? "لم تُنسخ أو تُفتح بيانات الحافظة." : requiresClean ? "يمكنك اختيار نسخ النسخة المنقّاة." : "لم يتغير محتوى الحافظة.",
-            link: { original: text.trim(), clean: link.url, removed: link.removed, risky }
-          };
-        } catch (_) { return { state: "الإذن غير متاح", detail: "لم يتم حفظ النص أو إرساله.", link: null }; }
-      }
-
-      async function permissionState(name) {
-        if (!navigator.permissions || !navigator.permissions.query) return "غير مدعوم";
-        try {
-          const item = await withTimeout(navigator.permissions.query({ name }), 850, null);
-          return item ? item.state : "غير متاح";
-        } catch (_) { return "غير مدعوم"; }
-      }
-
-      async function inspectPermissions() {
-        const [camera, microphone, location] = await Promise.all([
-          permissionState("camera"), permissionState("microphone"), permissionState("geolocation")
-        ]);
-        return { camera, microphone, location };
-      }
-
-      async function inspectWebRtc() {
-        if (!window.RTCPeerConnection || !window.isSecureContext) return "غير متاح";
-        const peer = new RTCPeerConnection({ iceServers: [] });
-        let visible = false, hidden = false;
-        try {
-          peer.createDataChannel("naqaa-audit");
-          const completed = new Promise((resolve) => {
-            const timeout = setTimeout(resolve, 1200);
-            peer.onicecandidate = (event) => {
-              if (!event.candidate) { clearTimeout(timeout); resolve(); return; }
-              const candidate = event.candidate.candidate || "";
-              if (!/\btyp host\b/.test(candidate)) return;
-              const address = candidate.split(/\s+/)[4] || "";
-              if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(address) || address.includes(":")) visible = true;
-              else if (/\.local$/i.test(address)) hidden = true;
-            };
-          });
-          await peer.setLocalDescription(await peer.createOffer());
-          await completed;
-        } catch (_) { return "تعذر الفحص"; }
-        finally { peer.close(); }
-        return visible ? "مرشح محلي ظاهر" : hidden ? "مخفي عبر mDNS" : "لم يظهر عنوان محلي";
-      }
-
-      async function inspectNetwork() {
-        const https = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
-        let responseMs = null;
-        if (navigator.onLine && ["http:","https:"].includes(location.protocol)) {
-          const started = performance.now();
-          try {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 1200);
-            const response = await fetch(location.href, { method: "HEAD", cache: "no-store", signal: controller.signal });
-            clearTimeout(timer);
-            if (response.ok) responseMs = Math.round(performance.now() - started);
-          } catch (_) { responseMs = null; }
-        }
-        const webrtc = await inspectWebRtc();
-        return { https, responseMs, webrtc, online: navigator.onLine };
-      }
-
-      function getPlatform() {
-        const ua = navigator.userAgent || "";
-        const platform = navigator.userAgentData && navigator.userAgentData.platform
-          ? navigator.userAgentData.platform
-          : navigator.platform || "غير معروف";
-        let browser = "متصفح غير معروف";
-        let match;
-        if ((match = ua.match(/Edg\/([\d.]+)/))) browser = "Edge " + match[1];
-        else if ((match = ua.match(/Firefox\/([\d.]+)/))) browser = "Firefox " + match[1];
-        else if ((match = ua.match(/Chrome\/([\d.]+)/))) browser = "Chromium " + match[1];
-        else if ((match = ua.match(/Version\/([\d.]+).*Safari/))) browser = "Safari " + match[1];
-        const dnt = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1";
-        return { platform, browser, dnt, gpc: navigator.globalPrivacyControl === true };
-      }
-
-      function setState(element, text, tone) {
-        element.textContent = text;
-        element.className = "tile-state " + tone;
-      }
-
-      function setPermission(id, stateValue) {
-        const node = $("#" + id);
-        node.textContent = stateValue === "granted" ? "ممنوح" : stateValue === "denied" ? "محظور" : stateValue === "prompt" ? "لم يُمنح" : stateValue;
-        node.className = stateValue === "granted" ? "danger" : stateValue === "prompt" ? "warn" : "";
-      }
-
-      function scoreResults(result) {
-        let score = 100;
-        if (!result.network.https) score -= 24;
-        if (result.network.webrtc === "مرشح محلي ظاهر") score -= 15;
-        if (result.clipboard.link && (result.clipboard.link.risky || result.clipboard.link.removed)) score -= 10;
-        ["camera","microphone","location"].forEach((key) => {
-          if (result.permissions[key] === "granted") score -= 7;
-          else if (result.permissions[key] === "غير مدعوم" || result.permissions[key] === "غير متاح") score -= 2;
-        });
-        return Math.max(0, Math.min(100, score));
-      }
-
-      function renderScan(result) {
-        state.scan = result;
-        const score = scoreResults(result);
-        $("#score-number").textContent = String(score);
-        $("#score-caption").textContent = score >= 85 ? "مؤشرات محلية جيدة؛ لا تعني ضمان الحماية." : score >= 65 ? "راجع الأذونات والاتصال." : "توجد مؤشرات تستحق المراجعة.";
-        $("#score-icon").textContent = score >= 85 ? "✓" : score >= 65 ? "!" : "×";
-        $("#scan-summary").hidden = false;
-
-        const storageTotal = result.storage.local + result.storage.session + result.storage.cache;
-        $("#storage-value").textContent = formatBytes(storageTotal);
-        $("#storage-detail").textContent = "نقاء: تخزين محلي + كاش مملوك للتطبيق" + (result.storage.originUsage === null ? "" : " · كامل النطاق تقريباً " + formatBytes(result.storage.originUsage));
-        setState($("#storage-state"), "يمكن مسح سجل نقاء فقط", "safe");
-
-        $("#clipboard-value").textContent = result.clipboard.state;
-        $("#clipboard-detail").textContent = result.clipboard.detail;
-        const clipTone = result.clipboard.link && result.clipboard.link.risky ? "danger" : result.clipboard.link && result.clipboard.link.removed ? "warn" : result.clipboard.link ? "safe" : "unknown";
-        setState($("#clipboard-state"), result.clipboard.link && result.clipboard.link.removed ? result.clipboard.link.removed + " معاملات تتبع" : "لم تُعدّل الحافظة", clipTone);
-        state.clipboardCandidate = result.clipboard.link && result.clipboard.link.removed && !result.clipboard.link.risky ? result.clipboard.link.clean : null;
-        $("#clipboard-clean").hidden = !state.clipboardCandidate;
-
-        $("#network-value").textContent = result.network.https ? "اتصال آمن" : "HTTP / ملف محلي";
-        $("#network-detail").textContent = (result.network.responseMs === null ? "استجابة الشبكة: غير متاحة" : "زمن نفس النطاق: " + result.network.responseMs + " مللي ثانية") + " · WebRTC: " + result.network.webrtc;
-        setState($("#network-state"), result.network.https ? "HTTPS/سياق محلي آمن" : "تجنّب إدخال بيانات حساسة", result.network.https ? "safe" : "warn");
-
-        setPermission("permission-camera", result.permissions.camera);
-        setPermission("permission-microphone", result.permissions.microphone);
-        setPermission("permission-location", result.permissions.location);
-
-        $("#system-platform").textContent = result.system.platform;
-        $("#system-detail").textContent = result.system.browser + " · " + (result.system.gpc ? "GPC مفعّل" : result.system.dnt ? "DNT مفعّل" : "لا توجد إشارة DNT/GPC") + " · تحديث المحرك غير قابل للتحقق من الصفحة";
-        setState($("#system-state"), result.system.dnt ? "إشارة خصوصية مفعّلة" : "إشارة الخصوصية اختيارية", result.system.dnt ? "safe" : "unknown");
-        $("#repair-all").disabled = false;
-      }
-
-      async function runFullScan() {
-        if ($("#scan-all").disabled) return;
-        const button = $("#scan-all");
-        const wrap = $("#orb-wrap");
-        const started = performance.now();
-        button.disabled = true;
-        wrap.classList.add("scanning");
-        $("#scan-kicker").textContent = "جارٍ فحص المؤشرات المحلية";
-        $("#orb-caption").textContent = "فحص متوازٍ";
-        $("#scan-summary").hidden = true;
-        let seconds = 3;
-        $("#orb-label").textContent = String(seconds);
-        const tick = setInterval(() => {
-          const elapsed = performance.now() - started;
-          seconds = Math.max(0, 3 - Math.floor(elapsed / 1000));
-          $("#orb-label").textContent = String(seconds || 1);
-          $("#orb-progress").style.strokeDashoffset = String(628 * Math.max(0, 1 - elapsed / 3000));
-        }, 80);
-
-        const checks = Promise.all([
-          withTimeout(inspectStorage(), 1400, { local: 0, session: 0, cache: 0, originUsage: null }),
-          withTimeout(inspectClipboard(), 900, { state: "انتهت مهلة الإذن", detail: "لم يُحفظ محتوى الحافظة.", link: null }),
-          withTimeout(inspectNetwork(), 1700, { https: location.protocol === "https:", responseMs: null, webrtc: "انتهت مهلة الفحص", online: navigator.onLine }),
-          withTimeout(inspectPermissions(), 1000, { camera: "غير متاح", microphone: "غير متاح", location: "غير متاح" }),
-          Promise.resolve(getPlatform())
-        ]);
-        try {
-          const [results] = await Promise.all([checks, new Promise((resolve) => setTimeout(resolve, Math.max(0, 3000 - (performance.now() - started))))]);
-          renderScan({ storage: results[0], clipboard: results[1], network: results[2], permissions: results[3], system: results[4] });
-          $("#scan-kicker").textContent = "اكتمل الفحص المحلي";
-          $("#scan-subtitle").textContent = "فُحصت مؤشرات المتصفح فقط؛ لم تُمسح ملفاتك ولم تُغيّر إعداداتك.";
-        } catch (error) {
-          notify("تعذر إكمال الفحص: " + error.message);
-        } finally {
-          clearInterval(tick);
-          $("#orb-progress").style.strokeDashoffset = "628";
-          $("#orb-label").textContent = "إعادة الفحص";
-          $("#orb-caption").textContent = "مؤشرات محلية";
-          button.disabled = false;
-          wrap.classList.remove("scanning");
-        }
-      }
-      $("#scan-all").addEventListener("click", runFullScan);
-
-      $("#clipboard-clean").addEventListener("click", async () => {
-        if (!state.clipboardCandidate) return;
-        try {
-          await navigator.clipboard.writeText(state.clipboardCandidate);
-          notify("نُسخ الرابط المنقّى إلى الحافظة.");
-        } catch (_) { notify("تعذر الكتابة إلى الحافظة؛ راجع إذن المتصفح."); }
-      });
-
-      function clearManagedData() {
-        let removedKeys = 0, removedCaches = 0;
-        const stores = [];
-        try { stores.push(window.localStorage); } catch (_) {}
-        try { stores.push(window.sessionStorage); } catch (_) {}
-        for (const storage of stores) {
-          try {
-            for (let index = storage.length - 1; index >= 0; index -= 1) {
-              const key = storage.key(index);
-              if (key && key.startsWith("naqaa-") && !key.startsWith("naqaa-shell")) {
-                storage.removeItem(key);
-                removedKeys += 1;
-              }
-            }
-          } catch (error) { console.warn("تعذر مسح تخزين نقاء:", error); }
-        }
-        return (async () => {
-          if ("caches" in window) {
-            for (const name of await caches.keys()) {
-              if (name.startsWith("naqaa-temp-")) {
-                if (await caches.delete(name)) removedCaches += 1;
-              }
-            }
-          }
-          state.history = [];
-          state.trackerTotal = 0;
-          renderHistory();
-          return { removedKeys, removedCaches };
-        })();
-      }
-
-      $("#storage-clear").addEventListener("click", async () => {
-        const result = await clearManagedData();
-        if (state.scan) {
-          state.scan.storage = await inspectStorage();
-          renderScan(state.scan);
-        }
-        notify("حُذف " + result.removedKeys + " من عناصر نقاء؛ بقيت ملفات العمل دون إنترنت.");
-      });
-
-      $("#repair-all").addEventListener("click", () => {
-        $("#clipboard-confirm-row").hidden = !state.clipboardCandidate;
-        $("#confirm-clipboard").checked = false;
-        $("#repair-result").textContent = "";
-        $("#repair-dialog").showModal();
-      });
-      $("#cancel-repair").addEventListener("click", () => $("#repair-dialog").close());
-      $("#confirm-repair").addEventListener("click", async () => {
-        const result = await clearManagedData();
-        let clipboardMessage = "";
-        if ($("#confirm-clipboard").checked && state.clipboardCandidate) {
-          try {
-            await navigator.clipboard.writeText(state.clipboardCandidate);
-            clipboardMessage = " ورُفع التتبع من نسخة الحافظة بموافقتك.";
-            state.clipboardCandidate = null;
-            $("#clipboard-clean").hidden = true;
-            if (state.scan) state.scan.clipboard = { state: "نُسخت النسخة المنقّاة", detail: "لم نعدّل الحافظة دون هذا التأكيد.", link: null };
-          } catch (_) { clipboardMessage = " تعذر تعديل الحافظة؛ لم يتأثر التنظيف المحلي."; }
-        }
-        if (state.scan) {
-          state.scan.storage = await inspectStorage();
-          renderScan(state.scan);
-        }
-        $("#repair-result").textContent = "انتهى التنظيف." + clipboardMessage + " حُفظت ملفات التطبيق اللازمة للعمل دون إنترنت.";
-        $("#repair-result").hidden = false;
-        notify("اكتمل تنظيف بيانات نقاء.");
-        setTimeout(() => { if ($("#repair-dialog").open) $("#repair-dialog").close(); }, 1200);
-      });
-
       async function walkDirectory(directory, path, depth, files, budget) {
         if (depth > 8) throw new Error("تجاوز المجلد عمق المسح الآمن.");
         for await (const [name, handle] of directory.entries()) {
@@ -1338,29 +1049,38 @@
 
       $("#duplicate-scan").addEventListener("click", async () => {
         if (!window.showDirectoryPicker || !crypto.subtle) {
-          notify("يتطلب فحص المجلد متصفحاً يدعم اختيار المجلد وHTTPS/localhost.");
+          $("#duplicate-summary").textContent = "يتطلب الفحص متصفحاً يدعم اختيار المجلد وHTTPS أو localhost.";
           return;
         }
+        const scanButton = $("#duplicate-scan");
+        scanButton.disabled = true;
+        state.duplicateCandidates = [];
+        $("#duplicate-delete").hidden = true;
+        $("#duplicate-output").replaceChildren();
+        $("#duplicate-summary").textContent = "اختر المجلد الذي تريد فحصه…";
         try {
           const directory = await window.showDirectoryPicker({ mode: "readwrite" });
           const files = [];
           await walkDirectory(directory, "", 0, files, { total: 0 });
           const hashes = new Map();
+          let processed = 0;
           for (const entry of files) {
             const digest = await crypto.subtle.digest("SHA-256", await entry.file.arrayBuffer());
             const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
             const group = hashes.get(hash) || [];
             group.push({ ...entry, hash });
             hashes.set(hash, group);
+            processed += 1;
+            $("#duplicate-summary").textContent = "فُحصت بصمة " + processed + " من " + files.length + " ملفاً.";
           }
-          state.duplicateCandidates = [];
           const output = $("#duplicate-output");
-          output.replaceChildren();
+          let duplicateBytes = 0;
           for (const group of hashes.values()) {
             if (group.length < 2) continue;
             group.slice(1).forEach((entry) => {
               const candidate = { ...entry, selected: false };
               state.duplicateCandidates.push(candidate);
+              duplicateBytes += candidate.size;
               const row = document.createElement("label");
               row.className = "duplicate-row";
               const checkbox = document.createElement("input");
@@ -1369,7 +1089,7 @@
                 candidate.selected = checkbox.checked;
                 $("#duplicate-delete").hidden = !state.duplicateCandidates.some((item) => item.selected);
               });
-              row.append(checkbox, document.createTextNode(" نسخة مكررة: " + candidate.name + " (الأصل المحفوظ: " + group[0].name + ")"));
+              row.append(checkbox, document.createTextNode(" نسخة مكررة: " + candidate.name + " (" + formatMegabytes(candidate.size) + "؛ الأصل المحفوظ: " + group[0].name + ")"));
               output.appendChild(row);
             });
           }
@@ -1378,11 +1098,18 @@
             row.className = "duplicate-row";
             row.textContent = "لم تُكتشف ملفات متطابقة ضمن المجلد المحدد.";
             output.appendChild(row);
+            $("#duplicate-summary").textContent = "اكتمل فحص " + files.length + " ملفاً؛ لم يُعثر على نسخ مكررة.";
+          } else {
+            $("#duplicate-summary").textContent = "اكتمل فحص " + files.length + " ملفاً. حجم النسخ المكررة: " + formatMegabytes(duplicateBytes) + ". حدّد ما تريد حذفه.";
           }
           $("#duplicate-delete").hidden = !state.duplicateCandidates.some((item) => item.selected);
           notify("اكتمل فحص " + files.length + " ملفاً محلياً.");
         } catch (error) {
-          if (error.name !== "AbortError") notify(error.message || "تعذر فحص المجلد.");
+          const message = error.name === "AbortError" ? "أُلغي اختيار المجلد." : error.message || "تعذر فحص المجلد.";
+          $("#duplicate-summary").textContent = message;
+          if (error.name !== "AbortError") notify(message);
+        } finally {
+          scanButton.disabled = false;
         }
       });
 
@@ -1391,50 +1118,43 @@
         if (!selected.length) return;
         const count = selected.length;
         if (!window.confirm("سيُحذف " + count + " ملفاً إضافياً متطابقاً نهائياً. لن تُحذف النسخة الأولى من كل مجموعة. هل تريد المتابعة؟")) return;
-        let deleted = 0, failed = 0;
-        for (const entry of selected) {
-          try {
-            const file = await entry.handle.getFile();
-            const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-            const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-            if (hash !== entry.hash) {
-              failed += 1;
-              continue;
-            }
-            await entry.parent.removeEntry(entry.name.split("/").pop());
-            deleted += 1;
-          } catch (_) { failed += 1; }
+        const deleteButton = $("#duplicate-delete");
+        deleteButton.disabled = true;
+        let deleted = 0, failed = 0, deletedBytes = 0;
+        try {
+          for (const entry of selected) {
+            try {
+              const file = await entry.handle.getFile();
+              const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+              const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+              if (hash !== entry.hash) {
+                failed += 1;
+                continue;
+              }
+              await entry.parent.removeEntry(entry.name.split("/").pop());
+              deleted += 1;
+              deletedBytes += entry.size;
+            } catch (_) { failed += 1; }
+          }
+          state.stats.freedBytes += deletedBytes;
+          if (deletedBytes) persistStats();
+          state.duplicateCandidates = [];
+          deleteButton.hidden = true;
+          $("#duplicate-output").replaceChildren();
+          const summary = document.createElement("div");
+          summary.className = "duplicate-row";
+          summary.textContent = "حُذف " + deleted + " ملف مكرر، وتحررت " + formatMegabytes(deletedBytes) + (failed ? "؛ تعذر حذف " + failed : "") + ".";
+          $("#duplicate-summary").textContent = summary.textContent;
+          $("#duplicate-output").appendChild(summary);
+          notify("حُذف " + deleted + " ملف مكرر" + (failed ? "؛ تعذر حذف " + failed : "") + ".");
+        } finally {
+          deleteButton.disabled = false;
         }
-        state.duplicateCandidates = [];
-        $("#duplicate-delete").hidden = true;
-        $("#duplicate-output").replaceChildren();
-        const summary = document.createElement("div");
-        summary.className = "duplicate-row";
-        summary.textContent = "حُذف " + deleted + " ملف مكرر" + (failed ? "؛ تعذر حذف " + failed : "") + ". أعد الفحص لتحديث القائمة.";
-        $("#duplicate-output").appendChild(summary);
-        notify("حُذف " + deleted + " ملف مكرر" + (failed ? "؛ تعذر حذف " + failed : "") + ".");
       });
-
-      const manifest = {
-        name: "نَـقَـاء | مساحة أمانك الرقمي",
-        short_name: "نقاء",
-        lang: "ar",
-        dir: "rtl",
-        start_url: new URL("./index.html", location.href).href,
-        scope: new URL("./", location.href).href,
-        display: "standalone",
-        background_color: "#060913",
-        theme_color: "#060913",
-        icons: [{ src: new URL("./logo.png", location.href).href, sizes: "1024x1024", type: "image/png", purpose: "any" }]
-      };
-      const manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-      $("#app-manifest").href = manifestUrl;
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-        navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("تعذر تسجيل Service Worker:", error));
-      }
 
       updateConnectivity();
       renderHistory();
+      renderDashboardStats();
     })();
   </script>
 </body>

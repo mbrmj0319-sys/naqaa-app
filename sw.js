@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "naqaa-shell-v4";
+const CACHE_NAME = "naqaa-shell-v5";
 const APP_FILES = ["./", "./index.html", "./download.html", "./logo.png"];
 const LOGO_PATH = new URL("./logo.png", self.location.href).pathname;
 const LIVE_SERVICE_HOSTS = new Set(["unshorten.me", "urlhaus-api.abuse.ch", "www.virustotal.com"]);

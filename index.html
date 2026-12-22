@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" id="app-manifest" href="manifest.json">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060913">
@@ -134,6 +134,19 @@
     h1 { margin: 6px 0; font-size: clamp(26px, 4vw, 39px); line-height: 1.25; letter-spacing: -.5px; }
     .intro p { color: var(--muted); margin: 0; font-size: 13px; }
     .bento-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .awareness-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .awareness-card {
+      grid-column: span 2; min-width: 0; padding: 18px; border: 1px solid rgba(190,207,240,.07);
+      border-radius: 21px; color: inherit; background: linear-gradient(140deg, rgba(22,29,46,.86), rgba(14,19,32,.8));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 35px rgba(0,0,0,.12);
+      backdrop-filter: blur(18px); text-align: right; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .awareness-card:nth-child(3n + 1) { grid-column: span 3; }
+    .awareness-card:hover { transform: translateY(-2px); border-color: rgba(100,231,182,.24); background: linear-gradient(140deg, rgba(25,36,53,.94), rgba(15,22,36,.9)); }
+    .awareness-card .tile-head { margin-bottom: 10px; }
+    .awareness-card h2 { margin: 0; font-size: 14px; line-height: 1.65; }
+    .awareness-card p { margin: 0; color: var(--muted); font-size: 11px; }
+    .awareness-category { display: block; margin-top: 12px; color: var(--emerald); font-size: 9px; font-weight: 750; }
     .tile {
       min-width: 0; padding: 17px; border-radius: 21px;
       background: linear-gradient(140deg, rgba(22, 29, 46, .82), rgba(14, 19, 32, .78));
@@ -211,8 +224,8 @@
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
     .dock {
       position: fixed; z-index: 20; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-      width: min(420px, calc(100% - 26px)); min-height: 66px; padding: 7px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      width: min(520px, calc(100% - 26px)); min-height: 66px; padding: 7px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       border-radius: 23px; background: rgba(15, 21, 35, .84);
       box-shadow: 0 18px 65px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
       backdrop-filter: blur(24px);
@@ -232,6 +245,12 @@
       color: var(--text); background: linear-gradient(145deg, #141d2e, #0b111e);
       box-shadow: 0 30px 100px rgba(0,0,0,.62);
     }
+    .awareness-dialog { width: min(760px, calc(100% - 28px)); max-height: 90vh; padding: clamp(18px, 4vw, 30px); }
+    .dialog.awareness-dialog h2 { font-size: clamp(19px, 3vw, 25px); line-height: 1.7; }
+    .dialog .article-content { margin-top: 18px; color: #d3dce9; font-size: 14px; line-height: 2; }
+    .dialog .article-content p { margin: 0 0 14px; color: inherit; font-size: inherit; line-height: inherit; }
+    .dialog .article-content p:last-child { margin-bottom: 0; }
+    .article-takeaway { margin-top: 18px; padding: 13px 15px; border-radius: 14px; color: #d8f8eb; background: rgba(100,231,182,.07); box-shadow: inset 0 0 0 1px rgba(100,231,182,.12); font-size: 12px; line-height: 1.9; }
     .dialog::backdrop { background: rgba(2,5,12,.76); backdrop-filter: blur(7px); }
     .dialog h2 { margin: 0 0 6px; font-size: 17px; }
     .dialog p { color: var(--muted); font-size: 11px; margin: 0; }
@@ -253,6 +272,8 @@
       .main { padding-top: 12px; }
       .intro { margin-bottom: 16px; }
       .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .awareness-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .awareness-card, .awareness-card:nth-child(3n + 1) { grid-column: span 2; padding: 15px; border-radius: 18px; }
       .tile { padding: 14px; border-radius: 18px; }
       .tile.span-2, .tile.span-3 { grid-column: span 1; }
       .tile.span-6 { grid-column: span 2; }
@@ -281,7 +302,7 @@
       <p>ثبّت التطبيق للوصول إلى أدوات التنظيف والفحص المحلية.</p>
       <div class="install-actions">
         <button class="btn btn-primary" id="install-now" type="button">تثبيت التطبيق الفوري على جهازك</button>
-        <a class="btn btn-soft" href="./download.html">تحميل نسخة الأندرويد (.apk) أو الويندوز</a>
+        <a class="btn btn-soft" href="./download.html">الذهاب لصفحة التحميل (download.html)</a>
       </div>
       <div id="install-gate-status" role="status" aria-live="polite"></div>
     </div>
@@ -429,6 +450,18 @@
         </div>
       </section>
     </section>
+
+    <section class="screen" id="screen-awareness" aria-labelledby="awareness-title" hidden>
+      <div class="intro">
+        <div class="eyebrow">معرفة تحمي خصوصيتك</div>
+        <h1 id="awareness-title">الوعي الرقمي</h1>
+        <p>مقالات عملية مختارة لتساعدك على اكتشاف المخاطر وحماية حساباتك وبياناتك.</p>
+      </div>
+      <div class="awareness-grid" id="awareness-articles" aria-label="مقالات الوعي الرقمي"></div>
+      <aside class="ad-banner awareness-ad" id="awareness-ad" hidden aria-label="مساحة إعلانية">
+        <div><span class="ad-label">مساحة إعلانية</span><strong>مساحة مرنة لمحتوى توعوي أو إعلان متوافق</strong><div>لا يُحمّل محتوى إعلانياً دون إعداد مزود وموافقة.</div></div>
+      </aside>
+    </section>
   </main>
 
   <!-- AD_SLOT_BANNER -->
@@ -441,7 +474,17 @@
     <button class="dock-item" data-screen="home" aria-current="page" type="button"><span class="dock-icon">▦</span><span class="dock-label">لوحة الأدوات</span></button>
     <button class="dock-item" data-screen="tools" type="button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 4.8l-1.7 1.7"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 13 19.2l1.7-1.7"/></svg></span><span class="dock-label">مُعقّم الروابط والصور</span></button>
     <button class="dock-item" data-screen="advisor" type="button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 5 5M10.8 8v3.4m0 2.5h.01"/></svg></span><span class="dock-label">كاشف الاحتيال</span></button>
+    <button class="dock-item" data-screen="awareness" type="button"><span class="dock-icon" aria-hidden="true">◉</span><span class="dock-label">الوعي الرقمي</span></button>
   </nav>
+
+  <dialog class="dialog awareness-dialog" id="awareness-reader" aria-labelledby="awareness-reader-title">
+    <div class="dialog-x"><form method="dialog"><button aria-label="إغلاق المقال" value="close">×</button></form></div>
+    <div class="eyebrow" id="awareness-reader-category"></div>
+    <h2 id="awareness-reader-title"></h2>
+    <div class="article-content" id="awareness-reader-content" dir="rtl"></div>
+    <div class="article-takeaway" id="awareness-reader-takeaway"></div>
+    <div class="action-row"><button class="btn btn-primary" id="share-awareness" type="button">مشاركة النصيحة</button></div>
+  </dialog>
 
   <dialog class="dialog" id="sponsor-dialog" aria-labelledby="sponsor-title">
     <div class="dialog-x"><form method="dialog"><button aria-label="إغلاق" value="close">×</button></form></div>
@@ -463,11 +506,57 @@
   <script>
     "use strict";
     const DEV_PREVIEW = false; // غيّره مؤقتاً إلى true لمعاينة التطبيق في المتصفح.
+    const AWARENESS_ARTICLES = [
+      {
+        title: "كيف تكتشف الروابط الملغومة وصفحات التزوير (Phishing) قبل الضغط عليها؟",
+        category: "الروابط والتصيّد",
+        icon: "⌕",
+        summary: "افحص اسم النطاق حرفاً حرفاً، ولا تثق بالاستعجال أو بشعار الصفحة؛ افتح موقع الجهة بكتابة عنوانه بنفسك.",
+        content: `ابدأ بقراءة اسم النطاق من اليمين إلى اليسار: النطاق الحقيقي هو الجزء الواقع مباشرة قبل الامتداد مثل .com أو .sa. قد يستخدم المحتال نطاقاً قريباً جداً من اسم جهة معروفة، أو يضيف كلمات مثل secure وverify إلى عنوان لا يتبعها. انتبه كذلك إلى الحروف المتشابهة بصرياً، والتهجئة الغريبة، والنطاقات الدولية التي قد تقلّد حروفاً لاتينية.\n\nلا يكفي ظهور رمز القفل أو HTTPS لإثبات أن الموقع أصلي؛ فالتشفير يحمي الاتصال بالموقع الذي وصلت إليه، ولا يثبت هوية مالكه. الروابط المختصرة تخفي وجهتها، لذا تجنب إدخال بيانات حساسة فيها. مرّر المؤشر فوق الرابط على الحاسوب لمعاينة العنوان، لكن لا تعتمد على المعاينة وحدها.\n\nرسائل «حسابك سيُغلق الآن» أو «اضغط لاستلام جائزتك» تحاول دفعك إلى التصرف قبل التفكير. لا تفتح المرفقات ولا تدخل كلمة مرور أو رمز تحقق من رابط في رسالة. بدلاً من ذلك، اكتب عنوان الجهة بنفسك أو استخدم تطبيقها الرسمي، ثم تحقق من وجود التنبيه هناك. إذا شككت، تواصل معها عبر رقم أو قناة موثوقة مستقلة عن الرسالة.`,
+      },
+      {
+        title: "خطورة البيانات المخفية داخل الصور (EXIF GPS) وكيف تكشف موقع منزلك؟",
+        category: "خصوصية الصور",
+        icon: "▧",
+        summary: "أوقف وسم الموقع للكاميرا، وأزل بيانات EXIF قبل النشر؛ قد تكشف الإحداثيات مكان التقاط الصورة بدقة.",
+        content: `قد تحفظ الصور معلومات وصفية تسمى EXIF، مثل وقت الالتقاط وطراز الجهاز وإعدادات الكاميرا. وإذا كان إذن الموقع مفعلاً لتطبيق الكاميرا، فقد تتضمن الصورة إحداثيات GPS. نشر صورة التُقطت في المنزل أو قربه بهذه البيانات قد يكشف عنواناً أو نمطاً يومياً، حتى إن لم تذكر موقعك في التعليق.\n\nراجع إذن الموقع لتطبيق الكاميرا من إعدادات الخصوصية، واجعله «أثناء الاستخدام» أو عطّله إذا لم تحتج إليه. قبل مشاركة صورة حساسة، استخدم أداة موثوقة لإزالة البيانات الوصفية، أو أرسل لقطة شاشة بدلاً من الملف الأصلي عند ملاءمة ذلك. بعض منصات التواصل تزيل بيانات الموقع تلقائياً، لكن لا تفترض أن كل خدمة أو طريقة إرسال تفعل ذلك.\n\nإعادة ترميز الصورة قد تزيل كثيراً من بيانات EXIF لكنها لا تضمن حذف كل أنواع البيانات الوصفية، وقد تؤثر في الجودة. افحص الملف النهائي عند الحاجة، وتجنب نشر صور تكشف تفاصيل منزلية أو مستندات أو انعكاسات تحمل معلومات خاصة.`,
+      },
+      {
+        title: "علامات التجسس على الهاتف وكيف تراجع صلاحيات التطبيقات الخطيرة؟",
+        category: "أمان الهاتف",
+        icon: "▣",
+        summary: "راجع أذونات الموقع والميكروفون والكاميرا وإمكانية الوصول، واحذف التطبيقات غير المعروفة وحدّث النظام.",
+        content: `استهلاك البطارية أو البيانات بصورة مفاجئة، وظهور نوافذ غير معتادة، أو وجود تطبيق لا تتذكر تثبيته قد تكون أسباباً للفحص، لكنها لا تثبت وحدها وجود تجسس؛ فقد تنتج عن تحديث أو تطبيق مشروع. تجنب تطبيقات «الكشف» المجهولة التي تطلب صلاحيات واسعة أو تعد بنتائج مضمونة.\n\nافتح إعدادات الخصوصية في هاتفك وراجع التطبيقات التي وصلت مؤخراً إلى الموقع والميكروفون والكاميرا وجهات الاتصال والرسائل. أوقف الإذن الذي لا يحتاجه التطبيق، واختر الوصول أثناء الاستخدام بدلاً من الدائم حيثما أمكن. راجع أيضاً خدمات إمكانية الوصول، ومسؤولي الجهاز، وملفات تعريف الإدارة أو VPN التي لا تعرفها؛ فهذه الصلاحيات قد تمنح سيطرة واسعة.\n\nاحذف التطبيقات التي لا تثق بها من المصدر الرسمي، وثبّت تحديثات النظام والتطبيقات، واستخدم قفلاً قوياً للشاشة. إذا كنت تخشى أن يراقب شخص قريب هاتفك، فاستخدم جهازاً آمناً لطلب المساعدة قبل تغيير الإعدادات؛ قد يؤدي التغيير إلى تنبيهه. للحالات الجدية، استعن بدعم الشركة المصنّعة أو مختص موثوق، واحتفظ بنسخة احتياطية آمنة قبل إعادة ضبط المصنع.`,
+      },
+      {
+        title: "حيل الهندسة الاجتماعية: كيف يتلاعب المحتالون بمشاعرك لسرقة حسابك البنكي؟",
+        category: "مقاومة الاحتيال",
+        icon: "!",
+        summary: "توقف عند الخوف أو الاستعجال أو الإغراء، ولا تشارك رمز التحقق؛ اتصل بالبنك من الرقم الرسمي.",
+        content: `الهندسة الاجتماعية تستغل الثقة والخوف والطمع والفضول بدلاً من اختراق الجهاز. قد ينتحل المحتال صفة موظف بنك أو جهة حكومية أو قريب، ويطلب منك «تأكيداً» عاجلاً أو تثبيت تطبيق تحكم عن بعد. وقد يرسل رمزاً لمرة واحدة ثم يطلب منك قراءته بحجة إلغاء عملية؛ مشاركة الرمز قد تمنحه القدرة على تسجيل الدخول أو اعتماد معاملة.\n\nتذكّر أن رمز التحقق وكلمة المرور ورقم البطاقة السري لا تُشارك عبر الهاتف أو الرسائل، حتى مع شخص يدّعي أنه من البنك. لا تضغط رابطاً أرسله المتصل ولا تثبت تطبيقاً بناءً على طلبه. أنهِ المكالمة، وانتظر قليلاً، ثم اتصل بالرقم الموجود على بطاقتك أو الموقع الرسمي الذي كتبته بنفسك.\n\nإذا ضغطت أو كشفت بياناتك، فاتصل بالبنك فوراً من قناة موثوقة لإيقاف البطاقة أو الحساب ومراجعة العمليات. غيّر كلمة المرور من جهاز آمن، وأنهِ الجلسات النشطة، وأبلغ الجهة المختصة. لا تخف من الإبلاغ بسرعة؛ التدخل المبكر قد يقلل الضرر.`,
+      },
+      {
+        title: "لماذا يجب عليك عدم استخدام شبكات الواي فاي العامة بدون حماية؟",
+        category: "اتصال آمن",
+        icon: "⌁",
+        summary: "تأكد من اسم الشبكة، عطّل الاتصال التلقائي، وتجنب المعاملات الحساسة على شبكة عامة غير موثوقة.",
+        content: `اسم الشبكة العامة قد يقلّده شخص ينشئ نقطة اتصال مزيفة باسم قريب من اسم المقهى أو المطار. كما قد تعرض الشبكة غير المهيأة جيداً أجهزتك لمحاولات اعتراض أو صفحات دخول زائفة. وجود HTTPS يقلل إمكانية قراءة محتوى الاتصال، لكنه لا يجعل كل شبكة أو صفحة تسجيل آمنة.\n\nاسأل الموظفين عن اسم الشبكة الصحيح، وعطّل الانضمام التلقائي للشبكات المفتوحة، وأوقف مشاركة الملفات وميزة الاكتشاف أثناء الاتصال العام. لا تتجاهل تحذيرات الشهادات ولا تثبّت ملف تعريف أو شهادة أو تطبيقاً لتسجيل الدخول لمجرد أن صفحة الشبكة طلبت ذلك. استخدم بيانات الهاتف للمعاملات البنكية أو المعلومات الحساسة عندما يكون ذلك متاحاً.\n\nإذا اضطررت لاستخدام واي فاي عام، فاحرص على تحديث جهازك، واستخدم مواقع وتطبيقات رسمية واتصالاً مشفراً موثوقاً. لا تستخدم VPN مجهولاً مجانياً دون مراجعة سياسة الخصوصية؛ فمزوّد VPN قد يرى بيانات اتصالك. بعد الانتهاء، افصل الشبكة وانسها من إعدادات الجهاز.`,
+      },
+      {
+        title: "الدليل العملي لتأمين حساباتك بالمصادقة الثنائية وكلمات المرور القوية",
+        category: "حماية الحسابات",
+        icon: "✓",
+        summary: "استخدم كلمة مرور فريدة لكل حساب ومدير كلمات مرور موثوقاً، وفعّل المصادقة الثنائية واحفظ رموز الاسترداد بأمان.",
+        content: `أنشئ لكل حساب كلمة مرور طويلة وفريدة؛ إعادة استخدام كلمة واحدة تجعل تسريباً في خدمة واحدة خطراً على بقية حساباتك. مدير كلمات مرور موثوق يساعدك على توليد كلمات عشوائية وحفظها، واحمِه بكلمة رئيسية قوية مع المصادقة الثنائية. لا تحفظ كلماتك في ملاحظات غير محمية أو ترسلها لنفسك عبر الرسائل.\n\nفعّل المصادقة الثنائية، وفضّل مفاتيح المرور أو مفتاح أمان مادي أو تطبيق مصادقة على الرسائل النصية متى أتاح الموقع ذلك. لا توافق على إشعار تسجيل دخول لم تطلبه، ولا تعطِ أحداً رمزاً مؤقتاً. احفظ رموز الاسترداد في مكان خاص وآمن ومنفصل عن هاتفك، وتأكد من أن بريد الاسترداد ورقم الهاتف محدثان.\n\nابدأ بالبريد الإلكتروني والحسابات المالية، ثم راجع جلسات الدخول والأجهزة الموثوقة وألغِ ما لا تعرفه. حدّث معلومات الاسترداد، وفعّل تنبيهات الدخول والمعاملات. لا توجد حماية واحدة كاملة؛ التحديثات والانتباه للتصيّد ومراجعة النشاط تكمل بعضها بعضاً.`
+      }
+    ];
     (() => {
       const $ = (selector) => document.querySelector(selector);
       const isInstalled = window.matchMedia('(display-mode: standalone)').matches
+        || window.matchMedia('(display-mode: minimal-ui)').matches
         || window.navigator.standalone === true
-        || document.referrer.includes("android-app://");
+        || document.referrer.includes("android-app://")
+        || new URLSearchParams(window.location.search).get("source") === "pwa";
       let installPrompt = null;
       const manifest = {
         name: "نَـقَـاء | مساحة أمانك الرقمي",
@@ -605,6 +694,7 @@
           ? "الاتصال متاح — السحابة عند الطلب"
           : "وضع الحماية المحلية (بدون إنترنت)";
         $("#ad-banner").hidden = !online;
+        $("#awareness-ad").hidden = !online;
         $("#interstitial-ad").hidden = !online || !$("#sponsor-dialog").open;
       }
       window.addEventListener("online", updateConnectivity);
@@ -628,6 +718,57 @@
       });
       document.querySelectorAll("[data-open-screen]").forEach((button) => {
         button.addEventListener("click", () => activateScreen(button.dataset.openScreen, button.dataset.focusTarget));
+      });
+
+      const awarenessDialog = $("#awareness-reader");
+      let activeAwarenessArticle = null;
+      AWARENESS_ARTICLES.forEach((article) => {
+        const card = document.createElement("button");
+        card.className = "awareness-card";
+        card.type = "button";
+        card.setAttribute("aria-haspopup", "dialog");
+        const head = document.createElement("div");
+        head.className = "tile-head";
+        const icon = document.createElement("span");
+        icon.className = "tile-icon green";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = article.icon;
+        const title = document.createElement("h2");
+        title.textContent = article.title;
+        head.append(icon, title);
+        const summary = document.createElement("p");
+        summary.textContent = article.summary;
+        const category = document.createElement("span");
+        category.className = "awareness-category";
+        category.textContent = article.category + " · اقرأ المقال";
+        card.append(head, summary, category);
+        card.addEventListener("click", () => {
+          activeAwarenessArticle = article;
+          $("#awareness-reader-category").textContent = article.category;
+          $("#awareness-reader-title").textContent = article.title;
+          $("#awareness-reader-takeaway").textContent = "الخلاصة: " + article.summary;
+          const content = $("#awareness-reader-content");
+          content.replaceChildren();
+          article.content.split("\n\n").forEach((paragraph) => {
+            const element = document.createElement("p");
+            element.textContent = paragraph;
+            content.appendChild(element);
+          });
+          awarenessDialog.showModal();
+        });
+        $("#awareness-articles").appendChild(card);
+      });
+      $("#share-awareness").addEventListener("click", async () => {
+        if (!activeAwarenessArticle) return;
+        const shareText = "نصيحة من نَـقَـاء: " + activeAwarenessArticle.summary
+          + "\n\nتعرّف على المزيد في تطبيق نَـقَـاء: " + new URL("./index.html", location.href).href;
+        try {
+          await navigator.clipboard.writeText(shareText);
+          notify("نُسخت النصيحة ورابط التطبيق للمشاركة.");
+        } catch (error) {
+          console.warn("تعذرت مشاركة النصيحة عبر الحافظة:", error);
+          notify("تعذر النسخ تلقائياً؛ تحقق من إذن الحافظة وحاول مجدداً.");
+        }
       });
 
       function decodeLink(value) {

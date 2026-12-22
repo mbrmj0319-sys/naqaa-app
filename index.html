@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060913">
+  <meta name="description" content="نقاء — أدوات عربية خاصة للتوعية بالأمان الرقمي.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="manifest" id="app-manifest">
+  <title>نَـقَـاء | مساحة أمانك الرقمي</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060913;
+      --surface: rgba(18, 23, 39, .74);
+      --surface-strong: rgba(22, 29, 47, .92);
+      --text: #f2f5fc;
+      --muted: #929db2;
+      --quiet: #69758b;
+      --line: rgba(190, 207, 240, .08);
+      --emerald: #64e7b6;
+      --emerald-deep: #29bd92;
+      --blue: #79baff;
+      --amber: #ffcb76;
+      --coral: #ff7e83;
+      --radius: 25px;
+      --dock-height: 82px;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding-bottom: calc(var(--dock-height) + 35px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(32, 94, 103, .14), transparent 34rem),
+        radial-gradient(ellipse at 8% 40%, rgba(49, 73, 139, .12), transparent 30rem),
+        radial-gradient(ellipse at 94% 80%, rgba(25, 115, 93, .10), transparent 32rem),
+        var(--bg);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    body:before, body:after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 30rem;
+      height: 30rem;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: .14;
+      pointer-events: none;
+    }
+    body:before { top: -19rem; right: 18%; background: #27cda0; }
+    body:after { bottom: -22rem; left: 8%; background: #557cff; }
+    button, textarea, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .shell { width: min(1120px, calc(100% - 38px)); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: inline-flex; gap: 12px; align-items: center; color: var(--text); text-decoration: none; }
+    .brand-logo {
+      width: 44px; height: 44px; flex: 0 0 auto; object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 0 22px rgba(100, 231, 182, .18), 0 8px 26px rgba(0,0,0,.18);
+    }
+    .brand-name { font-size: 19px; font-weight: 850; letter-spacing: .2px; }
+    .brand-sub { display: block; margin-top: -5px; color: var(--muted); font-size: 10px; font-weight: 500; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .connection {
+      display: inline-flex; align-items: center; gap: 9px;
+      max-width: 290px; padding: 8px 12px; border-radius: 99px;
+      color: #b7c8d6; background: rgba(19, 26, 42, .62);
+      box-shadow: inset 0 0 0 1px var(--line); font-size: 11px;
+    }
+    .connection-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px currentColor; }
+    .connection.online .connection-dot { background: var(--emerald); }
+    .btn {
+      border: 0; border-radius: 13px; padding: 11px 16px;
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      cursor: pointer; font-size: 12px; font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, filter .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.09); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+    .btn-soft { color: #cfdaed; background: rgba(157, 177, 218, .08); box-shadow: inset 0 0 0 1px rgba(190,207,240,.09); }
+    .btn-primary { color: #05271d; background: linear-gradient(110deg, #7df2c5, #46d3a3); box-shadow: 0 10px 28px rgba(48, 203, 150, .19); }
+    .btn-cloud { color: #dceeff; background: linear-gradient(110deg, rgba(77, 140, 202, .35), rgba(47, 105, 134, .32)); box-shadow: inset 0 0 0 1px rgba(121,186,255,.16); }
+    .btn-quiet { color: #a9b5ca; background: transparent; padding-inline: 8px; }
+    .btn-small { padding: 8px 11px; font-size: 11px; }
+    .main { padding-top: 21px; }
+    .screen { display: none; animation: appear .35s ease both; }
+    .screen.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .intro { margin: 0 auto 25px; text-align: center; }
+    .eyebrow { color: var(--emerald); font-size: 11px; font-weight: 750; letter-spacing: .6px; }
+    h1 { margin: 6px 0; font-size: clamp(26px, 4vw, 39px); line-height: 1.25; letter-spacing: -.5px; }
+    .intro p { color: var(--muted); margin: 0; font-size: 13px; }
+    .hero-panel {
+      position: relative; overflow: hidden; min-height: 350px; padding: 28px;
+      display: grid; justify-items: center; align-content: center; gap: 12px;
+      border-radius: 34px;
+      background: radial-gradient(ellipse at 50% 56%, rgba(32, 144, 116, .14), transparent 43%),
+        linear-gradient(135deg, rgba(22, 31, 49, .72), rgba(13, 19, 34, .68));
+      box-shadow: 0 26px 90px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.045);
+      text-align: center;
+    }
+    .hero-panel:before, .hero-panel:after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-panel:before { width: 250px; height: 250px; border: 1px solid rgba(104, 234, 185, .055); }
+    .hero-panel:after { width: 320px; height: 320px; border: 1px solid rgba(104, 234, 185, .035); }
+    .hero-kicker { color: #aab8ca; font-size: 12px; z-index: 1; }
+    .orb-wrap { position: relative; z-index: 1; width: 220px; height: 220px; display: grid; place-items: center; }
+    .orb-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+    .orb-track, .orb-progress { fill: none; stroke-width: 2.4; }
+    .orb-track { stroke: rgba(145, 183, 181, .12); }
+    .orb-progress { stroke: var(--emerald); stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; filter: drop-shadow(0 0 8px rgba(100,231,182,.68)); transition: stroke-dashoffset .2s linear; }
+    .orb-button {
+      position: relative; width: 174px; height: 174px; border: 1px solid rgba(116, 241, 197, .2);
+      border-radius: 50%; display: grid; place-content: center; gap: 2px;
+      color: #e6fff6; cursor: pointer;
+      background: radial-gradient(circle at 42% 31%, rgba(88, 232, 179, .25), rgba(31, 94, 84, .25) 44%, rgba(14, 28, 43, .95) 76%);
+      box-shadow: inset 0 0 35px rgba(78, 218, 164, .14), 0 0 0 10px rgba(99, 224, 178, .025), 0 0 60px rgba(49, 207, 152, .18);
+      animation: orbBreath 3.2s ease-in-out infinite;
+      font-size: 13px; font-weight: 800;
+    }
+    .orb-button .orb-symbol { display: block; width: 23px; height: 23px; margin: auto; color: var(--emerald); }
+    .orb-symbol svg { display: block; width: 100%; height: 100%; }
+    .orb-button .orb-caption { color: #94aea8; font-size: 10px; font-weight: 550; }
+    .orb-button:disabled { cursor: progress; }
+    @keyframes orbBreath { 50% { box-shadow: inset 0 0 42px rgba(78,218,164,.2), 0 0 0 15px rgba(99,224,178,.035), 0 0 72px rgba(49,207,152,.25); } }
+    .scanning .orb-button { animation-duration: .9s; }
+    .scan-subtitle { max-width: 430px; color: var(--muted); font-size: 11px; z-index: 1; }
+    .scan-summary { margin-top: 20px; }
+    .score-panel {
+      padding: 21px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      border-radius: var(--radius); background: linear-gradient(120deg, rgba(20, 42, 48, .76), rgba(20, 26, 43, .66));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    .score-label { color: var(--muted); font-size: 11px; }
+    .score-value { color: var(--emerald); font-size: clamp(38px, 7vw, 56px); font-weight: 850; line-height: 1.05; letter-spacing: -2px; }
+    .score-value small { color: #b5c5d5; font-size: 14px; letter-spacing: 0; }
+    .score-caption { color: #c1d2d4; font-size: 12px; margin-top: 5px; }
+    .score-badge { width: 54px; height: 54px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 18px; color: var(--emerald); background: rgba(69, 211, 159, .09); font-size: 24px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .tile {
+      min-width: 0; padding: 17px; border-radius: 21px;
+      background: linear-gradient(140deg, rgba(22, 29, 46, .82), rgba(14, 19, 32, .78));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 35px rgba(0,0,0,.12);
+      backdrop-filter: blur(18px);
+    }
+    .tile.span-2 { grid-column: span 2; }
+    .tile.span-3 { grid-column: span 3; }
+    .tile.span-6 { grid-column: span 6; }
+    .tile-head { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .tile-icon { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 12px; color: var(--blue); background: rgba(121,186,255,.09); font-size: 16px; }
+    .tile-icon.green { color: var(--emerald); background: rgba(100,231,182,.09); }
+    .tile-icon.amber { color: var(--amber); background: rgba(255,203,118,.09); }
+    .tile h2, .tile h3 { margin: 0; font-size: 13px; font-weight: 750; }
+    .tile-value { color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+    .tile-detail { color: var(--muted); font-size: 10px; margin-top: 5px; }
+    .tile-state { display: inline-flex; gap: 6px; align-items: center; margin-top: 9px; color: var(--emerald); font-size: 10px; }
+    .tile-state:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .tile-state.warn { color: var(--amber); }
+    .tile-state.danger { color: var(--coral); }
+    .tile-state.unknown { color: #9da9bb; }
+    .tile-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+    .permission-list { display: grid; gap: 8px; }
+    .permission-row { display: flex; justify-content: space-between; gap: 8px; color: #becadb; font-size: 10px; }
+    .permission-row strong { color: var(--emerald); font-size: 10px; font-weight: 650; }
+    .permission-row strong.warn { color: var(--amber); }
+    .permission-row strong.danger { color: var(--coral); }
+    .repair-row { margin-top: 15px; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); }
+    .repair-note { color: var(--muted); font-size: 10px; }
+    .duplicate-tools { margin-top: 11px; }
+    .duplicate-tools summary { width: fit-content; color: #99aec4; cursor: pointer; font-size: 10px; }
+    .duplicate-tools p { color: var(--muted); font-size: 10px; }
+    .duplicate-output { max-height: 220px; overflow: auto; display: grid; gap: 5px; margin-top: 8px; }
+    .duplicate-row { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); color: #c1ccdc; font-size: 10px; overflow-wrap: anywhere; }
+    .stack { display: grid; gap: 14px; }
+    .glass-panel { padding: clamp(18px, 3vw, 27px); border-radius: 26px; background: linear-gradient(135deg, rgba(21,29,46,.86), rgba(13,19,32,.81)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 22px 65px rgba(0,0,0,.19); }
+    .panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 18px; }
+    .panel-heading h2 { margin: 0 0 4px; font-size: 18px; }
+    .panel-heading p { color: var(--muted); margin: 0; font-size: 11px; }
+    .panel-icon { width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; color: var(--emerald); background: rgba(100,231,182,.085); }
+    .panel-icon svg { display: block; width: 19px; height: 19px; }
+    .field-label { display: grid; gap: 7px; color: #c5d1e1; font-size: 11px; font-weight: 700; }
+    textarea, .field-input {
+      width: 100%; color: var(--text); background: rgba(5, 10, 19, .74);
+      border: 1px solid rgba(190,207,240,.08); border-radius: 14px; outline: none;
+      padding: 13px 15px; transition: border-color .2s, box-shadow .2s;
+    }
+    textarea { min-height: 100px; resize: vertical; direction: ltr; text-align: left; }
+    textarea[dir="rtl"] { direction: rtl; text-align: right; }
+    textarea::placeholder, .field-input::placeholder { color: #69768c; }
+    textarea:focus, .field-input:focus { border-color: rgba(100,231,182,.44); box-shadow: 0 0 0 4px rgba(100,231,182,.06); }
+    .field-input { direction: ltr; }
+    .field-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 10px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+    .notice { margin-top: 13px; padding: 10px 12px; border-radius: 12px; color: #9facbf; background: rgba(130,159,192,.055); font-size: 10px; }
+    .notice strong { color: #d3deeb; }
+    .advanced { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .advanced summary { color: #b7c7d9; cursor: pointer; font-size: 11px; font-weight: 750; }
+    .advanced-grid { display: grid; gap: 11px; margin-top: 12px; }
+    .consent { display: flex; gap: 8px; align-items: flex-start; color: #aab9c8; font-size: 10px; }
+    .consent input, .confirm-check input { accent-color: var(--emerald); margin-top: 3px; }
+    .result-lines { display: grid; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .result-lines li { color: #b3c2d2; font-size: 10px; }
+    .result-lines li:before { content: "•"; color: var(--emerald); margin-left: 7px; }
+    .result-lines li.alert:before { color: var(--coral); }
+    .clean-url { margin-top: 10px; padding: 12px; border-radius: 12px; color: var(--emerald); background: rgba(2, 9, 15, .55); direction: ltr; text-align: left; overflow-wrap: anywhere; font-size: 11px; }
+    .history-list { display: grid; gap: 7px; margin-top: 10px; }
+    .history-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; color: #b6c4d4; background: rgba(255,255,255,.035); font-size: 10px; }
+    .history-url { direction: ltr; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .image-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .meta-chip { padding: 10px; border-radius: 12px; color: #c1cedd; background: rgba(255,255,255,.035); font-size: 10px; overflow-wrap: anywhere; }
+    .meta-chip strong { display: block; color: var(--emerald); font-size: 9px; margin-bottom: 3px; }
+    .image-preview { display: none; max-width: 100%; max-height: 240px; margin: 14px auto 0; border-radius: 14px; }
+    .image-preview.show { display: block; }
+    .file-input { display: block; width: 100%; padding: 12px; border: 1px dashed rgba(100,231,182,.22); border-radius: 12px; background: rgba(4,10,17,.4); color: var(--muted); }
+    .advisor-result { display: none; margin-top: 14px; }
+    .advisor-result.show { display: block; }
+    .risk-meter { height: 6px; margin-top: 10px; border-radius: 10px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .risk-meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--emerald), var(--amber), var(--coral)); transition: width .45s ease; }
+    .toast { position: fixed; z-index: 30; bottom: calc(var(--dock-height) + 26px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 10px); opacity: 0; pointer-events: none; max-width: calc(100% - 28px); padding: 10px 15px; border: 1px solid rgba(100,231,182,.2); border-radius: 13px; color: #e6fff5; background: #111f27; box-shadow: 0 16px 50px rgba(0,0,0,.38); text-align: center; font-size: 11px; transition: .2s ease; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .dock {
+      position: fixed; z-index: 20; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      width: min(420px, calc(100% - 26px)); min-height: 66px; padding: 7px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      border-radius: 23px; background: rgba(15, 21, 35, .84);
+      box-shadow: 0 18px 65px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(24px);
+    }
+    .dock-item { border: 0; border-radius: 16px; display: grid; align-content: center; justify-items: center; gap: 2px; color: #8491a8; background: transparent; cursor: pointer; transition: .2s ease; }
+    .dock-item:hover { color: #dce9f3; background: rgba(255,255,255,.04); }
+    .dock-item[aria-current="page"] { color: var(--emerald); background: linear-gradient(135deg, rgba(70,199,153,.13), rgba(67,116,146,.08)); }
+    .dock-icon { display: grid; place-items: center; min-height: 20px; font-size: 17px; line-height: 1.2; }
+    .dock-icon svg { display: block; width: 19px; height: 19px; }
+    .dock-label { font-size: 9px; font-weight: 700; }
+    .ad-banner { min-height: 78px; margin-top: 20px; padding: 13px; display: grid; place-items: center; border-radius: 18px; color: #8d9cb0; background: rgba(17,24,39,.63); box-shadow: inset 0 0 0 1px rgba(190,207,240,.06); text-align: center; font-size: 10px; }
+    .ad-banner strong { color: #bdcbd9; font-size: 11px; }
+    .ad-label { color: #738197; display: block; font-size: 9px; }
+    .dialog {
+      width: min(450px, calc(100% - 28px)); max-height: 88vh; overflow-y: auto;
+      border: 1px solid rgba(157,207,214,.14); border-radius: 24px; padding: 21px;
+      color: var(--text); background: linear-gradient(145deg, #141d2e, #0b111e);
+      box-shadow: 0 30px 100px rgba(0,0,0,.62);
+    }
+    .dialog::backdrop { background: rgba(2,5,12,.76); backdrop-filter: blur(7px); }
+    .dialog h2 { margin: 0 0 6px; font-size: 17px; }
+    .dialog p { color: var(--muted); font-size: 11px; margin: 0; }
+    .dialog-x { display: flex; justify-content: flex-end; margin: -7px -7px 0; }
+    .dialog-x button { border: 0; padding: 4px 10px; color: #aeb9ca; background: transparent; cursor: pointer; font-size: 19px; }
+    .count-number { width: 43px; height: 43px; margin: 14px auto 10px; display: grid; place-items: center; border-radius: 50%; color: var(--emerald); background: rgba(100,231,182,.09); box-shadow: inset 0 0 0 1px rgba(100,231,182,.18); font-size: 20px; font-weight: 800; }
+    .ad-interstitial { min-height: 90px; margin: 12px 0; padding: 13px; border-radius: 15px; color: #a6b5c5; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(190,207,240,.07); text-align: center; font-size: 10px; }
+    .dialog-status { min-height: 18px; color: var(--muted); text-align: center; font-size: 10px; }
+    .confirm-check { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0; color: #bdcad9; font-size: 10px; }
+    .confirm-result { margin-top: 12px !important; color: var(--emerald) !important; }
+    footer { padding: 18px 0 6px; color: #68758b; text-align: center; font-size: 9px; }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 24px, 560px); }
+      .topbar { height: 70px; }
+      .connection { max-width: 130px; padding: 7px 9px; font-size: 9px; }
+      #download-button { padding: 8px 9px; font-size: 9px; }
+      .top-actions { gap: 6px; }
+      .main { padding-top: 12px; }
+      .intro { margin-bottom: 16px; }
+      .hero-panel { min-height: 310px; padding: 20px 14px; border-radius: 27px; }
+      .orb-wrap { width: 198px; height: 198px; }
+      .orb-button { width: 158px; height: 158px; }
+      .score-panel { padding: 17px; }
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .tile { padding: 14px; border-radius: 18px; }
+      .tile.span-2, .tile.span-3 { grid-column: span 1; }
+      .tile.span-6 { grid-column: span 2; }
+      .image-meta { grid-template-columns: 1fr; }
+      .repair-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .brand { gap: 7px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand-name { font-size: 16px; }
+      .brand-sub { font-size: 9px; }
+      .connection { max-width: 108px; font-size: 8px; }
+      #download-button { max-width: 78px; line-height: 1.2; text-align: center; }
+      .tile.span-6 { grid-column: span 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="نقاء">
+      <img class="brand-logo" src="logo.png" alt="شعار نقاء" width="44" height="44">
+      <span class="brand-name">نَـقَـاء<span class="brand-sub">حماية رقمية بهدوء</span></span>
+    </a>
+    <div class="top-actions">
+      <div class="connection" id="connection-state" role="status" aria-live="polite"><span class="connection-dot"></span><span id="connection-label">وضع الحماية المحلية</span></div>
+      <a class="btn btn-soft btn-small" id="download-button" href="./download.html">تحميل التطبيق</a>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <section class="screen active" id="screen-home" aria-labelledby="home-title">
+      <div class="intro">
+        <div class="eyebrow">مساحة أمان رقمية خاصة بك</div>
+        <h1 id="home-title">كل شيء أنقى، بنظرة واحدة</h1>
+        <p>فحص محلي سريع، دون رفع ملفاتك أو قراءة بياناتك خارج ما توافق عليه.</p>
+      </div>
+      <section class="hero-panel" aria-label="الفحص الشامل">
+        <div class="hero-kicker" id="scan-kicker">جاهز لفحص مؤشرات الأمان على جهازك</div>
+        <div class="orb-wrap" id="orb-wrap">
+          <svg class="orb-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="orb-track" cx="110" cy="110" r="100"></circle>
+            <circle class="orb-progress" id="orb-progress" cx="110" cy="110" r="100"></circle>
+          </svg>
+          <button class="orb-button" id="scan-all" type="button" aria-label="فحص شامل الآن">
+            <span class="orb-symbol" id="orb-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v5.6c0 4.8-3.1 8.1-8 9.9-4.9-1.8-8-5.1-8-9.9V6l8-3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.3 12.2 2.4 2.4 5-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span id="orb-label">فحص شامل الآن</span>
+            <span class="orb-caption" id="orb-caption">٥ فحوص · نحو ٣ ثوانٍ</span>
+          </button>
+        </div>
+        <div class="scan-subtitle" id="scan-subtitle">يبدأ فحص الحافظة بإذن المتصفح عند الضغط؛ لا تُعدّل الحافظة تلقائياً.</div>
+      </section>
+
+      <section class="scan-summary" id="scan-summary" hidden aria-live="polite">
+        <div class="score-panel">
+          <div>
+            <div class="score-label">مؤشر الأمان المحلي التقريبي</div>
+            <div class="score-value"><span id="score-number">—</span><small>٪ نقي</small></div>
+            <div class="score-caption" id="score-caption">تقدير إرشادي ضمن ما يتيحه المتصفح.</div>
+          </div>
+          <div class="score-badge" id="score-icon" aria-hidden="true">✓</div>
+        </div>
+        <div class="bento-grid">
+          <article class="tile span-2" id="storage-tile">
+            <div class="tile-head"><span class="tile-icon green">▤</span><h2>المساحة المحلية</h2></div>
+            <div class="tile-value" id="storage-value">—</div>
+            <div class="tile-detail" id="storage-detail">نحسب بيانات نقاء المؤقتة فقط.</div>
+            <span class="tile-state unknown" id="storage-state">بانتظار الفحص</span>
+            <div class="tile-actions"><button class="btn btn-soft btn-small" id="storage-clear" type="button">تحرير المساحة الآن</button></div>
+          </article>
+          <article class="tile span-2" id="clipboard-tile">
+            <div class="tile-head"><span class="tile-icon amber">▣</span><h2>حارس الحافظة</h2></div>
+            <div class="tile-value" id="clipboard-value">—</div>
+            <div class="tile-detail" id="clipboard-detail">قراءة اختيارية من الحافظة عند بدء الفحص.</div>
+            <span class="tile-state unknown" id="clipboard-state">بانتظار الفحص</span>
+            <div class="tile-actions"><button class="btn btn-soft btn-small" id="clipboard-clean" type="button" hidden>نسخ الرابط المنقّى للحافظة</button></div>
+          </article>
+          <article class="tile span-2" id="network-tile">
+            <div class="tile-head"><span class="tile-icon">⌁</span><h2>الشبكة والهوية</h2></div>
+            <div class="tile-value" id="network-value">—</div>
+            <div class="tile-detail" id="network-detail">HTTPS ووقت الاستجابة ومرشحات WebRTC.</div>
+            <span class="tile-state unknown" id="network-state">بانتظار الفحص</span>
+          </article>
+          <article class="tile span-3" id="permissions-tile">
+            <div class="tile-head"><span class="tile-icon amber">◉</span><h2>الصلاحيات النشطة</h2></div>
+            <div class="permission-list">
+              <div class="permission-row"><span>الكاميرا</span><strong id="permission-camera">—</strong></div>
+              <div class="permission-row"><span>الميكروفون</span><strong id="permission-microphone">—</strong></div>
+              <div class="permission-row"><span>الموقع</span><strong id="permission-location">—</strong></div>
+            </div>
+          </article>
+          <article class="tile span-3" id="system-tile">
+            <div class="tile-head"><span class="tile-icon">⌘</span><h2>وضع المتصفح</h2></div>
+            <div class="tile-value" id="system-platform">—</div>
+            <div class="tile-detail" id="system-detail">إشارة الخصوصية وإصدار المحرك.</div>
+            <span class="tile-state unknown" id="system-state">بانتظار الفحص</span>
+          </article>
+          <article class="tile span-6">
+            <div class="repair-row">
+              <div>
+                <h3>إصلاحات آمنة ومحدودة</h3>
+                <div class="repair-note">يمسح سجل نقاء فقط ويحافظ على ملفات التطبيق للعمل دون إنترنت.</div>
+              </div>
+              <button class="btn btn-primary" id="repair-all" type="button" disabled>تنظيف وإصلاح الكل بضغطة واحدة</button>
+            </div>
+            <details class="duplicate-tools">
+              <summary>تنظيف مجلد إضافي من الملفات المكررة</summary>
+              <p>اختر مجلداً يدوياً. تُحسب البصمات محلياً؛ لا يُحذف أي ملف قبل تأكيد منفصل منك.</p>
+              <div class="action-row"><button class="btn btn-soft btn-small" id="duplicate-scan" type="button">اختيار مجلد وفحصه</button><button class="btn btn-soft btn-small" id="duplicate-delete" type="button" hidden>حذف النسخ الزائدة المحددة بعد التأكيد</button></div>
+              <div class="duplicate-output" id="duplicate-output" aria-live="polite"></div>
+            </details>
+          </article>
+        </div>
+        <p class="notice"><strong>حدود المتصفح:</strong> لا تستطيع صفحة ويب التحقق من تحديث النظام أو إلغاء أذونات الموقع نيابةً عنك. مؤشر النقاء تقديري وليس تدقيقاً أمنياً شاملاً.</p>
+      </section>
+    </section>
+
+    <section class="screen" id="screen-tools" aria-labelledby="tools-title" hidden>
+      <div class="intro">
+        <div class="eyebrow">أدوات التنقية</div>
+        <h1 id="tools-title">روابط أنظف. صور أخصّ.</h1>
+        <p>المعالجة محلية افتراضياً؛ الفحص الخارجي لا يبدأ إلا بموافقتك.</p>
+      </div>
+      <div class="stack">
+        <section class="glass-panel">
+          <div class="panel-heading"><div><h2>مُعقّم الروابط</h2><p>احذف معاملات التتبع وافحص مؤشرات النطاق.</p></div><div class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 4.8l-1.7 1.7"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 13 19.2l1.7-1.7"/></svg></div></div>
+          <label class="field-label" for="url-input">الرابط المراد فحصه</label>
+          <textarea id="url-input" rows="3" placeholder="https://example.com/page?utm_source=mail"></textarea>
+          <div class="action-row">
+            <button class="btn btn-primary" id="local-link-scan" type="button">فحص وتنقية محلياً</button>
+            <button class="btn btn-cloud" id="cloud-link-scan" type="button">فحص التهديدات السحابي</button>
+            <button class="btn btn-soft" id="paste-url" type="button">لصق من الحافظة</button>
+          </div>
+          <div class="notice">الفحص المحلي لا يضمن السلامة. فك الاختصار أو السمعة السحابية يرسل الرابط إلى الخدمة التي تختارها.</div>
+          <details class="advanced" id="cloud-settings">
+            <summary>إعدادات الفحص الخارجي</summary>
+            <div class="advanced-grid">
+              <label class="field-label">مفتاح URLhaus (يتطلب Auth-Key)
+                <input class="field-input" type="password" id="urlhaus-key" autocomplete="off" placeholder="Auth-Key">
+              </label>
+              <label class="field-label">VirusTotal API (اختياري)
+                <input class="field-input" type="password" id="vt-key" autocomplete="off" placeholder="x-apikey">
+              </label>
+              <label class="consent"><input type="checkbox" id="cloud-consent"><span>أوافق على إرسال الرابط إلى unshorten.me عند الحاجة، وURLhaus/VirusTotal عند إدخال مفاتيحهما. لن تُحفظ المفاتيح. قد تمنع CORS الاتصال المباشر؛ لا نستخدم وسيطاً عاماً.</span></label>
+              <p class="muted">URLhaus يتطلب مفتاحاً حالياً. مفاتيح المتصفح غير سرية إذا نُشر التطبيق؛ استعمل خادماً وسيطاً خاصاً للإنتاج.</p>
+            </div>
+          </details>
+          <ul class="result-lines" id="link-findings" hidden></ul>
+          <div class="clean-url" id="clean-url" hidden dir="ltr"></div>
+          <div class="action-row"><button class="btn btn-soft btn-small" id="copy-clean-url" type="button" hidden>نسخ الرابط النقي</button><button class="btn btn-soft btn-small" id="open-clean-url" type="button" hidden>فتح الرابط (بعد مراجعتك)</button></div>
+          <div class="notice" id="cloud-warning" hidden></div>
+          <div class="history-list" id="url-history"></div>
+        </section>
+        <section class="glass-panel">
+          <div class="panel-heading"><div><h2>ممحاة البيانات المخفية</h2><p>اكشف بيانات EXIF المدعومة وأعد ترميز الصورة محلياً.</p></div><div class="panel-icon">▧</div></div>
+          <label class="field-label" for="image-input">صورة JPG أو PNG (حتى 20 ميغابايت)</label>
+          <input class="file-input" id="image-input" type="file" accept="image/jpeg,image/png">
+          <div class="image-meta" id="image-metadata"><div class="meta-chip">ستظهر البيانات المكتشفة هنا.</div></div>
+          <img class="image-preview" id="image-preview" alt="معاينة الصورة المنقّاة">
+          <div class="action-row"><button class="btn btn-primary" id="download-image" type="button" disabled>تحميل الصورة النقية</button></div>
+          <div class="notice">الصورة لا تغادر جهازك. إعادة الترميز تحذف بيانات EXIF المدعومة، لكنها لا تضمن إزالة كل صيغة بيانات وصفية ممكنة.</div>
+        </section>
+        <section class="glass-panel">
+          <div class="panel-heading"><div><h2>سجل التنقية</h2><p>يبقى في تخزين نقاء المحلي، ويمكن مسحه من الفحص الشامل.</p></div><div class="panel-icon">◷</div></div>
+          <div class="tile-detail" id="tracker-count">0 متتبعات أزيلت</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-advisor" aria-labelledby="advisor-title" hidden>
+      <div class="intro">
+        <div class="eyebrow">توعية محلية</div>
+        <h1 id="advisor-title">كاشف الاحتيال</h1>
+        <p>مؤشرات لغوية بسيطة — لا ترفع الرسالة إلى خدمة خارجية.</p>
+      </div>
+      <section class="glass-panel">
+        <div class="panel-heading"><div><h2>حلّل رسالة مريبة</h2><p>لا تلصق كلمة مرور أو رمز تحقق حقيقياً.</p></div><div class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 5 5M10.8 8v3.4m0 2.5h.01"/></svg></div></div>
+        <label class="field-label" for="message-input">نص الرسالة</label>
+        <textarea id="message-input" dir="rtl" rows="7" placeholder="مثال: تم إيقاف حسابك، اضغط فوراً لتحديث بياناتك..."></textarea>
+        <div class="action-row"><button class="btn btn-primary" id="analyze-message" type="button">تحليل الرسالة</button><button class="btn btn-soft" id="clear-message" type="button">مسح</button></div>
+        <div class="tile advisor-result" id="advisor-result" aria-live="polite">
+          <div class="tile-head"><span class="tile-icon amber">!</span><h3>تقدير الخطورة</h3></div>
+          <div class="tile-value"><span id="risk-score">0</span>٪</div>
+          <div class="tile-detail" id="risk-label"></div>
+          <div class="risk-meter"><span id="risk-meter-fill"></span></div>
+          <p class="tile-detail" id="risk-advice"></p>
+          <div class="result-lines" id="risk-matches"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- AD_SLOT_BANNER -->
+  <aside class="shell ad-banner" id="ad-banner" hidden aria-label="مساحة إعلانية">
+    <div><span class="ad-label">مساحة إعلانية</span><strong>بانر مرن — موضع جاهز لمزود إعلانات متوافق</strong><div>أضف تكامل AdSense بعد إعداد الموافقة وسياسة الخصوصية؛ تطبيقات AdMob/Unity تحتاج غلافاً أصلياً.</div></div>
+  </aside>
+  <footer class="shell">نَـقَـاء — الفحص محلي افتراضياً؛ الإرسال الخارجي بموافقتك · النتيجة تقديرية</footer>
+
+  <nav class="dock" aria-label="التنقل الرئيسي">
+    <button class="dock-item" data-screen="home" aria-current="page" type="button"><span class="dock-icon">◉</span><span class="dock-label">الفحص الشامل</span></button>
+    <button class="dock-item" data-screen="tools" type="button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 4.8l-1.7 1.7"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 13 19.2l1.7-1.7"/></svg></span><span class="dock-label">مُعقّم الروابط والصور</span></button>
+    <button class="dock-item" data-screen="advisor" type="button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 5 5M10.8 8v3.4m0 2.5h.01"/></svg></span><span class="dock-label">كاشف الاحتيال</span></button>
+  </nav>
+
+  <dialog class="dialog" id="sponsor-dialog" aria-labelledby="sponsor-title">
+    <div class="dialog-x"><form method="dialog"><button aria-label="إغلاق" value="close">×</button></form></div>
+    <h2 id="sponsor-title">الفحص السحابي المدعوم</h2>
+    <p id="sponsor-copy">جارٍ جلب المؤشرات من الخدمات التي اخترتها.</p>
+    <div class="count-number" id="sponsor-count" aria-live="polite">3</div>
+    <!-- AD_SLOT_INTERSTITIAL -->
+    <div class="ad-interstitial" id="interstitial-ad" hidden>
+      <span class="ad-label">مساحة مدعومة</span>
+      <strong>فحص نقاء السحابي</strong>
+      <div>موضع اختياري للإعلان؛ لا يُحمّل محتوى إعلانياً دون إعداد مزود وموافقة.</div>
+    </div>
+    <div class="dialog-status" id="sponsor-status" aria-live="polite">جارٍ الاتصال بالخدمات المختارة…</div>
+  </dialog>
+
+  <dialog class="dialog" id="repair-dialog" aria-labelledby="repair-title">
+    <div class="dialog-x"><form method="dialog"><button aria-label="إغلاق" value="close">×</button></form></div>
+    <h2 id="repair-title">تنظيف البيانات التي يملكها نقاء</h2>
+    <p>سيُمسح سجل التنقية والعداد المؤقت. سيبقى مخزن التطبيق الأساسي كي يظل نقاء متاحاً دون إنترنت.</p>
+    <label class="confirm-check" id="clipboard-confirm-row" hidden><input type="checkbox" id="confirm-clipboard"><span>استبدال محتوى الحافظة بالرابط المنقّى الذي رُصد في آخر فحص.</span></label>
+    <div class="action-row"><button class="btn btn-primary" id="confirm-repair" type="button">تأكيد التنظيف</button><button class="btn btn-soft" id="cancel-repair" type="button">إلغاء</button></div>
+    <p class="confirm-result" id="repair-result" aria-live="polite"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const exactTrackers = new Set(["fbclid","gclid","dclid","msclkid","ttclid","twclid","yclid","igshid","mc_cid","mc_eid","ref_src","ref_url","_hsenc","_hsmi","vero_id","oly_anon_id","oly_enc_id","mkt_tok","s_cid","scid","gad_source","gbraid","wbraid","srsltid","epik","_gl"]);
+      const trackerPrefixes = ["utm_","vero_","oly_","ga_","_ga","pk_"];
+      const shorteners = new Set(["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd","buff.ly","cutt.ly","rb.gy","tiny.cc","rebrand.ly","shorturl.at","tiny.one","t.ly","lnkd.in","v.gd","soo.gd","s.id","adf.ly"]);
+      const state = {
+        scan: null,
+        cleanUrl: "",
+        cleanLinkRisk: false,
+        imageBlob: null,
+        imageUrl: "",
+        clipboardCandidate: null,
+        history: readHistory(),
+        trackerTotal: readTrackerTotal(),
+        duplicateCandidates: []
+      };
+      let toastTimer;
+
+      function notify(message) {
+        $("#toast").textContent = message;
+        $("#toast").classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2800);
+      }
+
+      function readHistory() {
+        try {
+          const value = JSON.parse(localStorage.getItem("naqaa-history") || "[]");
+          return Array.isArray(value) ? value.slice(0, 6) : [];
+        } catch (error) {
+          console.warn("تعذر قراءة سجل نقاء:", error);
+          return [];
+        }
+      }
+
+      function readTrackerTotal() {
+        try {
+          const stored = Number(localStorage.getItem("naqaa-tracker-total") || 0);
+          const fromHistory = readHistory().reduce((sum, item) => sum + Math.max(0, Number(item.removed) || 0), 0);
+          return Math.max(Number.isFinite(stored) ? stored : 0, fromHistory);
+        } catch (error) {
+          console.warn("تعذر قراءة عداد التنقية:", error);
+          return 0;
+        }
+      }
+
+      function updateConnectivity() {
+        const online = navigator.onLine;
+        const badge = $("#connection-state");
+        badge.classList.toggle("online", online);
+        badge.classList.toggle("offline", !online);
+        $("#connection-label").textContent = online
+          ? "الاتصال متاح — السحابة عند الطلب"
+          : "وضع الحماية المحلية (بدون إنترنت)";
+        $("#ad-banner").hidden = !online;
+        $("#interstitial-ad").hidden = !online || !$("#sponsor-dialog").open;
+      }
+      window.addEventListener("online", updateConnectivity);
+      window.addEventListener("offline", updateConnectivity);
+
+      document.querySelectorAll(".dock-item").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.dataset.screen;
+          document.querySelectorAll(".dock-item").forEach((item) => {
+            if (item === button) item.setAttribute("aria-current", "page");
+            else item.removeAttribute("aria-current");
+          });
+          document.querySelectorAll(".screen").forEach((screen) => {
+            const active = screen.id === "screen-" + target;
+            screen.classList.toggle("active", active);
+            screen.hidden = !active;
+          });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      function decodeLink(value) {
+        let text = value.trim();
+        for (let i = 0; i < 2; i += 1) {
+          try {
+            const decoded = decodeURIComponent(text);
+            if (decoded === text) break;
+            text = decoded;
+          } catch (_) { break; }
+        }
+        return text;
+      }
+
+      function cleanLink(raw) {
+        const decoded = decodeLink(raw);
+        if (!decoded) throw new Error("أدخل رابطاً أولاً.");
+        if (/[\u0000-\u001f\s]/.test(decoded)) throw new Error("أدخل رابطاً واحداً من دون مسافات.");
+        const candidate = /^[a-z][a-z\d+.-]*:/i.test(decoded) ? decoded : "https://" + decoded;
+        let url;
+        try { url = new URL(candidate); } catch (_) { throw new Error("تعذر قراءة الرابط."); }
+        if (!["http:","https:"].includes(url.protocol)) throw new Error("يُسمح بروابط HTTP وHTTPS فقط.");
+        if (!url.hostname || (!url.hostname.includes(".") && url.hostname !== "localhost")) throw new Error("اسم النطاق غير مكتمل.");
+        const findings = [];
+        const risks = [];
+        let removed = 0;
+        if (url.username || url.password) {
+          risks.push("بيانات دخول مضمّنة في الرابط");
+          url.username = "";
+          url.password = "";
+          findings.push({ text: "حُذفت بيانات اعتماد مضمنة؛ لا تفتح وجهة لا تثق بها.", alert: true });
+        }
+        const host = url.hostname.toLowerCase();
+        if (shorteners.has(host)) risks.push("الرابط مختصر ولم تظهر وجهته النهائية");
+        if (host.startsWith("xn--") || host.split(".").some((part) => part.startsWith("xn--"))) risks.push("اسم نطاق بترميز دولي قد يشبه نطاقاً آخر");
+        const originalProtocol = url.protocol;
+        if (originalProtocol === "http:") {
+          url.protocol = "https:";
+          findings.push({ text: "رُقّي الرابط إلى HTTPS؛ قد لا يدعم الموقع الاتصال الآمن.", alert: false });
+        }
+        for (const key of new Set(Array.from(url.searchParams.keys()))) {
+          const name = key.toLowerCase();
+          if (exactTrackers.has(name) || trackerPrefixes.some((prefix) => name.startsWith(prefix))) {
+            removed += url.searchParams.getAll(key).length;
+            url.searchParams.delete(key);
+            findings.push({ text: "أزيل معامل تتبع: " + key, alert: false });
+          }
+        }
+        if (!findings.length) findings.push({ text: "لم يُعثر على معاملات تتبع معروفة.", alert: false });
+        risks.forEach((text) => findings.push({ text: text + "؛ تحقّق من المصدر قبل الفتح.", alert: true }));
+        return { url: url.href, findings, risks, removed, host };
+      }
+
+      function renderHistory() {
+        const list = $("#url-history");
+        list.replaceChildren();
+        state.history.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+          const url = document.createElement("span");
+          url.className = "history-url";
+          url.textContent = entry.url;
+          const count = document.createElement("span");
+          count.textContent = (entry.removed || 0) + " متتبعات";
+          row.append(url, count);
+          list.appendChild(row);
+        });
+        $("#tracker-count").textContent = state.trackerTotal + " متتبعات أزيلت";
+      }
+
+      function renderLineResult(result, warnings) {
+        const list = $("#link-findings");
+        list.replaceChildren();
+        result.findings.forEach((finding) => {
+          const li = document.createElement("li");
+          li.textContent = finding.text;
+          if (finding.alert) li.className = "alert";
+          list.appendChild(li);
+        });
+        list.hidden = false;
+        $("#clean-url").textContent = result.url;
+        $("#clean-url").hidden = false;
+        $("#copy-clean-url").hidden = false;
+        $("#open-clean-url").hidden = false;
+        $("#cloud-warning").textContent = (warnings || []).join(" ");
+        $("#cloud-warning").hidden = !warnings || warnings.length === 0;
+        state.cleanUrl = result.url;
+        state.cleanLinkRisk = result.risks.length > 0;
+        state.trackerTotal += result.removed;
+        state.history.unshift({ url: result.url, removed: result.removed, time: Date.now() });
+        state.history = state.history.slice(0, 6);
+        try {
+          localStorage.setItem("naqaa-history", JSON.stringify(state.history));
+          localStorage.setItem("naqaa-tracker-total", String(state.trackerTotal));
+        } catch (error) { console.warn("تعذر حفظ سجل التنقية:", error); }
+        renderHistory();
+      }
+
+      $("#local-link-scan").addEventListener("click", () => {
+        try { renderLineResult(cleanLink($("#url-input").value), []); }
+        catch (error) { notify(error.message); }
+      });
+      $("#paste-url").addEventListener("click", async () => {
+        if (!navigator.clipboard || !navigator.clipboard.readText) { notify("الحافظة غير متاحة؛ الصق الرابط يدوياً."); return; }
+        try { $("#url-input").value = await navigator.clipboard.readText(); }
+        catch (_) { notify("لم يمنح المتصفح إذن قراءة الحافظة."); }
+      });
+      $("#copy-clean-url").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(state.cleanUrl); notify("نُسخ الرابط النقي."); }
+        catch (_) { notify("تعذر النسخ؛ حدّد الرابط وانسخه يدوياً."); }
+      });
+      $("#open-clean-url").addEventListener("click", () => {
+        if (!state.cleanUrl) return;
+        const parsed = new URL(state.cleanUrl);
+        if (state.cleanLinkRisk || shorteners.has(parsed.hostname.toLowerCase())) { notify("ظهرت مؤشرات تستحق الحذر؛ لن نفتح الرابط تلقائياً."); return; }
+        window.open(state.cleanUrl, "_blank", "noopener,noreferrer");
+      });
+
+      async function fetchJson(url, options) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch(url, { ...options, signal: controller.signal, cache: "no-store" });
+          if (!response.ok) throw new Error("استجابة HTTP " + response.status);
+          return await response.json();
+        } finally { clearTimeout(timeout); }
+      }
+
+      async function cloudScan(initial) {
+        const warnings = [];
+        const result = { ...initial, findings: [...initial.findings], risks: [...initial.risks] };
+        if (!navigator.onLine) {
+          warnings.push("أنت دون اتصال؛ لم يُرسل الرابط إلى أي خدمة.");
+          return { result, warnings };
+        }
+        if (!$("#cloud-consent").checked) throw new Error("افتح إعدادات الفحص ووافق على الإرسال قبل المتابعة.");
+        let final = result;
+        if (shorteners.has(new URL(final.url).hostname.toLowerCase())) {
+          try {
+            const data = await fetchJson("https://unshorten.me/json/" + encodeURIComponent(final.url), { method: "GET" });
+            const destination = data.resolved_url || data.destination || data.url;
+            if (!destination || data.success === false) throw new Error("لم تُرجع خدمة فك الاختصار وجهة واضحة.");
+            const resolved = cleanLink(destination);
+            resolved.findings.unshift({ text: "كُشف الاختصار عبر unshorten.me؛ راجع النطاق النهائي.", alert: false });
+            resolved.removed += final.removed;
+            final = resolved;
+          } catch (_) {
+            warnings.push("تعذر فك الاختصار (اتصال/CORS/استجابة الخدمة). لا تفتح الرابط المختصر.");
+            final.findings.push({ text: "تعذر التحقق من وجهة الرابط المختصر.", alert: true });
+            final.risks.push("وجهة مختصرة غير متحققة");
+          }
+        }
+        const urlhausKey = $("#urlhaus-key").value.trim();
+        const vtKey = $("#vt-key").value.trim();
+        if (urlhausKey) {
+          try {
+            const response = await fetchJson("https://urlhaus-api.abuse.ch/v1/url/", {
+              method: "POST",
+              headers: { "Auth-Key": urlhausKey, "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({ url: final.url }).toString()
+            });
+            if (response.query_status === "ok") {
+              final.findings.push({ text: "URLhaus أدرج الرابط كعنوان مرتبط بتوزيع برمجيات خبيثة.", alert: true });
+              final.risks.push("تطابق URLhaus");
+            } else if (response.query_status === "no_results") {
+              final.findings.push({ text: "لا يوجد تطابق في URLhaus؛ هذا لا يثبت سلامة الرابط.", alert: false });
+            } else warnings.push("لم يُكمل URLhaus الاستعلام.");
+          } catch (_) { warnings.push("تعذر URLhaus: قد يكون السبب المفتاح أو قيود CORS."); }
+        } else warnings.push("لم يُفحص URLhaus: أدخل Auth-Key مجانيّاً من abuse.ch.");
+        if (vtKey) {
+          try {
+            const encoded = Array.from(new TextEncoder().encode(final.url), (byte) => String.fromCharCode(byte)).join("");
+            const id = btoa(encoded).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+            const response = await fetchJson("https://www.virustotal.com/api/v3/urls/" + id, { headers: { "x-apikey": vtKey, "Accept": "application/json" } });
+            const stats = response.data && response.data.attributes && response.data.attributes.last_analysis_stats;
+            if (stats && ((stats.malicious || 0) + (stats.suspicious || 0) > 0)) {
+              final.findings.push({ text: "VirusTotal سجّل مؤشرات ضارة أو مشبوهة لهذا الرابط.", alert: true });
+              final.risks.push("تحذير VirusTotal");
+            } else if (stats) final.findings.push({ text: "لا تظهر نتائج ضارة حالياً لدى VirusTotal؛ ليست ضماناً.", alert: false });
+            else warnings.push("لم تُرجع VirusTotal بيانات تحليل جاهزة.");
+          } catch (_) { warnings.push("تعذر VirusTotal: تحقق من المفتاح والحصة وقيود CORS."); }
+        }
+        return { result: final, warnings };
+      }
+
+      $("#cloud-link-scan").addEventListener("click", async () => {
+        if (!navigator.onLine) { notify("اتصل بالإنترنت لتفعيل قاعدة بيانات التهديدات العالمية."); return; }
+        if (!$("#cloud-consent").checked) {
+          $("#cloud-settings").open = true;
+          $("#cloud-settings").scrollIntoView({ behavior: "smooth", block: "center" });
+          notify("وافق على إرسال الرابط في إعدادات الفحص السحابي أولاً.");
+          return;
+        }
+        let initial;
+        try { initial = cleanLink($("#url-input").value); }
+        catch (error) { notify(error.message); return; }
+        if (!$("#urlhaus-key").value.trim() && !$("#vt-key").value.trim() && !shorteners.has(initial.host)) {
+          $("#cloud-settings").open = true;
+          notify("أدخل مفتاح URLhaus أو VirusTotal لإجراء فحص عميق لهذا الرابط.");
+          return;
+        }
+        $("#cloud-link-scan").disabled = true;
+        const dialog = $("#sponsor-dialog");
+        $("#sponsor-copy").textContent = "جارٍ جلب مؤشرات الرابط من الخدمات التي اخترتها.";
+        $("#sponsor-count").textContent = "3";
+        $("#interstitial-ad").hidden = !navigator.onLine;
+        if (!dialog.open) dialog.showModal();
+        let count = 3;
+        const interval = setInterval(() => {
+          count = Math.max(0, count - 1);
+          $("#sponsor-count").textContent = String(count);
+          $("#sponsor-status").textContent = count ? "جارٍ الاتصال بالخدمات الأمنية…" : "جارٍ إنهاء الفحص…";
+        }, 1000);
+        try {
+          const [outcome] = await Promise.all([cloudScan(initial), new Promise((resolve) => setTimeout(resolve, 3000))]);
+          clearInterval(interval);
+          if (dialog.open) dialog.close();
+          renderLineResult(outcome.result, outcome.warnings);
+        } catch (error) {
+          clearInterval(interval);
+          if (dialog.open) dialog.close();
+          notify(error.message || "تعذر إكمال الفحص السحابي.");
+        } finally { $("#cloud-link-scan").disabled = false; }
+      });
+
+      function parseTiff(buffer, start, length) {
+        const view = new DataView(buffer);
+        const end = start + length;
+        if (length < 8 || end > buffer.byteLength) return {};
+        const marker = view.getUint16(start, false);
+        if (marker !== 0x4949 && marker !== 0x4d4d) return {};
+        const little = marker === 0x4949;
+        const u16 = (offset) => offset + 2 <= end ? view.getUint16(offset, little) : 0;
+        const u32 = (offset) => offset + 4 <= end ? view.getUint32(offset, little) : 0;
+        if (u16(start + 2) !== 42) return {};
+        const readIfd = (relative) => {
+          const offset = start + relative;
+          if (offset + 2 > end) return new Map();
+          const count = Math.min(u16(offset), 512);
+          const tags = new Map();
+          for (let i = 0; i < count; i += 1) {
+            const entry = offset + 2 + i * 12;
+            if (entry + 12 > end) break;
+            const tag = u16(entry), type = u16(entry + 2), amount = u32(entry + 4);
+            const unit = type === 1 || type === 2 || type === 7 ? 1 : type === 3 ? 2 : 4;
+            tags.set(tag, { type, amount, value: amount * unit <= 4 ? entry + 8 : start + u32(entry + 8) });
+          }
+          return tags;
+        };
+        const tags = readIfd(u32(start + 4));
+        const ascii = (table, tag) => {
+          const item = table.get(tag);
+          if (!item || item.type !== 2 || item.amount > 512 || item.value + item.amount > end) return "";
+          let text = "";
+          for (let i = 0; i < item.amount; i += 1) {
+            const char = view.getUint8(item.value + i);
+            if (!char) break;
+            text += String.fromCharCode(char);
+          }
+          return text.trim();
+        };
+        const metadata = {};
+        const make = ascii(tags, 0x010f), model = ascii(tags, 0x0110);
+        if (make) metadata.make = make;
+        if (model) metadata.model = model;
+        const pointer = tags.get(0x8825);
+        if (pointer && pointer.type === 4) {
+          const gps = readIfd(u32(pointer.value));
+          const rational = (tag) => {
+            const item = gps.get(tag);
+            if (!item || item.type !== 5 || item.amount < 3 || item.value + 24 > end) return null;
+            const parts = [];
+            for (let i = 0; i < 3; i += 1) {
+              const denominator = u32(item.value + i * 8 + 4);
+              if (!denominator) return null;
+              parts.push(u32(item.value + i * 8) / denominator);
+            }
+            return parts[0] + parts[1] / 60 + parts[2] / 3600;
+          };
+          const lat = rational(2), lon = rational(4);
+          const ref = (tag) => {
+            const item = gps.get(tag);
+            return item && item.value + item.amount <= end ? String.fromCharCode(view.getUint8(item.value)).toUpperCase() : "";
+          };
+          if (lat !== null && lon !== null) metadata.gps = (ref(1) === "S" ? -lat : lat).toFixed(6) + ", " + (ref(3) === "W" ? -lon : lon).toFixed(6);
+        }
+        return metadata;
+      }
+
+      function readMetadata(buffer, type) {
+        const bytes = new Uint8Array(buffer);
+        const isText = (offset, text) => Array.from(text).every((char, index) => bytes[offset + index] === char.charCodeAt(0));
+        if (type === "image/jpeg" && bytes[0] === 255 && bytes[1] === 216) {
+          let offset = 2;
+          while (offset + 4 < bytes.length && bytes[offset] === 255) {
+            const marker = bytes[offset + 1];
+            if (marker === 0xda || marker === 0xd9) break;
+            const size = (bytes[offset + 2] << 8) | bytes[offset + 3];
+            if (size < 2 || offset + size + 2 > bytes.length) break;
+            if (marker === 0xe1 && isText(offset + 4, "Exif\u0000\u0000")) return parseTiff(buffer, offset + 10, size - 8);
+            offset += size + 2;
+          }
+        }
+        if (type === "image/png" && isText(0, "\u0089PNG\r\n\u001a\n")) {
+          let offset = 8;
+          const view = new DataView(buffer);
+          while (offset + 12 <= bytes.length) {
+            const size = view.getUint32(offset, false);
+            if (offset + size + 12 > bytes.length) break;
+            if (isText(offset + 4, "eXIf")) return parseTiff(buffer, offset + 8, size);
+            offset += size + 12;
+            if (isText(offset - 8, "IEND")) break;
+          }
+        }
+        return {};
+      }
+
+      function showMetadata(metadata) {
+        const box = $("#image-metadata");
+        box.replaceChildren();
+        const fields = [["الشركة المصنّعة", metadata.make], ["طراز الكاميرا", metadata.model], ["إحداثيات GPS", metadata.gps]].filter((entry) => entry[1]);
+        if (!fields.length) {
+          const item = document.createElement("div");
+          item.className = "meta-chip";
+          item.textContent = "لم تظهر بيانات EXIF المدعومة؛ قد توجد أنواع أخرى غير معروضة.";
+          box.appendChild(item);
+          return;
+        }
+        fields.forEach(([label, value]) => {
+          const item = document.createElement("div"), title = document.createElement("strong");
+          item.className = "meta-chip";
+          title.textContent = label;
+          item.append(title, document.createTextNode(value));
+          box.appendChild(item);
+        });
+      }
+
+      $("#image-input").addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        $("#download-image").disabled = true;
+        if (!["image/jpeg","image/png"].includes(file.type) || file.size > 20 * 1024 * 1024) {
+          notify("اختر JPG أو PNG بحجم أقل من 20 ميغابايت.");
+          event.target.value = "";
+          return;
+        }
+        try {
+          showMetadata(readMetadata(await file.arrayBuffer(), file.type));
+          const bitmap = await createImageBitmap(file);
+          if (bitmap.width * bitmap.height > 40000000 || bitmap.width > 12000 || bitmap.height > 12000) {
+            bitmap.close();
+            throw new Error("أبعاد الصورة كبيرة للمعالجة الآمنة.");
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const context = canvas.getContext("2d", { alpha: file.type === "image/png" });
+          if (!context) { bitmap.close(); throw new Error("تعذر تجهيز الصورة."); }
+          context.drawImage(bitmap, 0, 0);
+          bitmap.close();
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, file.type, file.type === "image/jpeg" ? .94 : undefined));
+          canvas.width = 0;
+          canvas.height = 0;
+          if (!blob) throw new Error("تعذر إنشاء النسخة المنقّاة.");
+          state.imageBlob = blob;
+          if (state.imageUrl) URL.revokeObjectURL(state.imageUrl);
+          state.imageUrl = URL.createObjectURL(blob);
+          $("#image-preview").src = state.imageUrl;
+          $("#image-preview").classList.add("show");
+          $("#download-image").disabled = false;
+          notify("أُعيد ترميز الصورة على جهازك.");
+        } catch (error) { notify(error.message || "تعذرت معالجة الصورة."); }
+      });
+      $("#download-image").addEventListener("click", () => {
+        if (!state.imageBlob) return;
+        const link = document.createElement("a");
+        link.href = state.imageUrl;
+        link.download = "naqaa-clean." + (state.imageBlob.type === "image/png" ? "png" : "jpg");
+        link.click();
+      });
+
+      const scamTerms = [["عاجل",16],["فوراً",18],["حالاً",16],["الآن",12],["محدود",12],["إيقاف",18],["إغلاق",14],["موقوف",16],["تحقق",12],["تحديث بياناتك",22],["كلمة المرور",22],["كلمه المرور",22],["رمز التحقق",25],["رمز otp",25],["otp",18],["اربح",16],["جائزة",14],["مبروك",10],["اضغط هنا",16],["رابط",8],["تحويل",14],["رسوم",12],["بنك",7],["مصرف",7],["حسابك",8],["استرداد",12],["هدية",10],["تأكيد الهوية",18],["لن يتم",9]];
+      $("#analyze-message").addEventListener("click", () => {
+        const text = $("#message-input").value.trim().toLowerCase();
+        if (!text) { notify("أدخل نص الرسالة أولاً."); return; }
+        const matches = scamTerms.filter(([term]) => text.includes(term));
+        let score = Math.min(98, matches.reduce((sum, item) => sum + item[1], 0));
+        if (/https?:\/\/|www\./i.test(text)) score = Math.min(98, score + 12);
+        if (text.length < 25 && matches.length === 0) score = 8;
+        $("#risk-score").textContent = String(score);
+        $("#risk-label").textContent = score >= 65 ? "مؤشرات مرتفعة" : score >= 35 ? "مؤشرات متوسطة" : "مؤشرات قليلة لا تثبت السلامة";
+        $("#risk-meter-fill").style.width = score + "%";
+        $("#risk-advice").textContent = score >= 55
+          ? "لا تضغط الرابط ولا تشارك رمزاً أو كلمة مرور؛ اتصل بالجهة عبر قناتها الرسمية."
+          : "تحقق من هوية المرسل والرابط من قناة مستقلة قبل أي تفاعل.";
+        const list = $("#risk-matches");
+        list.replaceChildren();
+        matches.forEach(([term]) => {
+          const item = document.createElement("div");
+          item.textContent = "إشارة: " + term;
+          list.appendChild(item);
+        });
+        $("#advisor-result").classList.add("show");
+      });
+      $("#clear-message").addEventListener("click", () => {
+        $("#message-input").value = "";
+        $("#advisor-result").classList.remove("show");
+      });
+
+      function withTimeout(promise, milliseconds, fallback) {
+        return Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(fallback), milliseconds))]);
+      }
+
+      function storageBytes(storage) {
+        let bytes = 0;
+        try {
+          for (let index = 0; index < storage.length; index += 1) {
+            const key = storage.key(index);
+            if (key && key.startsWith("naqaa-")) bytes += 2 * (key.length + (storage.getItem(key) || "").length);
+          }
+        } catch (_) {}
+        return bytes;
+      }
+
+      async function measureManagedCache() {
+        if (!("caches" in window)) return 0;
+        let total = 0;
+        const names = (await caches.keys()).filter((name) => name.startsWith("naqaa-"));
+        let entriesSeen = 0;
+        for (const name of names) {
+          const cache = await caches.open(name);
+          const requests = await cache.keys();
+          for (const request of requests) {
+            if (++entriesSeen > 80) return total;
+            try {
+              const response = await withTimeout(cache.match(request).then((item) => item ? item.clone().blob().then((blob) => blob.size) : 0), 500, 0);
+              total += response;
+            } catch (_) {}
+          }
+        }
+        return total;
+      }
+
+      async function inspectStorage() {
+        let local = 0, session = 0;
+        try { local = storageBytes(window.localStorage); } catch (_) {}
+        try { session = storageBytes(window.sessionStorage); } catch (_) {}
+        const cache = await withTimeout(measureManagedCache().catch(() => 0), 1200, 0);
+        let originUsage = null;
+        if (navigator.storage && navigator.storage.estimate) {
+          try {
+            const estimate = await navigator.storage.estimate();
+            originUsage = Number.isFinite(estimate.usage) ? estimate.usage : null;
+          } catch (_) {}
+        }
+        return { local, session, cache, originUsage };
+      }
+
+      function formatBytes(value) {
+        if (value < 1024) return value + " بايت";
+        if (value < 1024 * 1024) return (value / 1024).toFixed(1) + " كيلوبايت";
+        return (value / (1024 * 1024)).toFixed(2) + " ميغابايت";
+      }
+
+      function inspectLinkText(text) {
+        if (!text || text.length > 4096) return null;
+        try { return cleanLink(text); } catch (_) { return null; }
+      }
+
+      async function inspectClipboard() {
+        if (!navigator.clipboard || !navigator.clipboard.readText) return { state: "غير متاح", detail: "يتطلب اتصالاً آمناً وإذن الحافظة.", link: null };
+        try {
+          const text = await withTimeout(navigator.clipboard.readText(), 800, null);
+          if (text === null) return { state: "انتهت مهلة الإذن", detail: "يمكنك فحص الحافظة يدوياً لاحقاً.", link: null };
+          const link = inspectLinkText(text.trim());
+          if (!link) return { state: "لا يوجد رابط", detail: "لم تُحفظ محتويات الحافظة.", link: null };
+          const requiresClean = link.removed > 0;
+          const risky = link.risks.length > 0;
+          return {
+            state: risky ? "تحقق قبل الاستخدام" : requiresClean ? "عُثر على تتبع" : "الرابط يبدو منقّى",
+            detail: risky ? "لم تُنسخ أو تُفتح بيانات الحافظة." : requiresClean ? "يمكنك اختيار نسخ النسخة المنقّاة." : "لم يتغير محتوى الحافظة.",
+            link: { original: text.trim(), clean: link.url, removed: link.removed, risky }
+          };
+        } catch (_) { return { state: "الإذن غير متاح", detail: "لم يتم حفظ النص أو إرساله.", link: null }; }
+      }
+
+      async function permissionState(name) {
+        if (!navigator.permissions || !navigator.permissions.query) return "غير مدعوم";
+        try {
+          const item = await withTimeout(navigator.permissions.query({ name }), 850, null);
+          return item ? item.state : "غير متاح";
+        } catch (_) { return "غير مدعوم"; }
+      }
+
+      async function inspectPermissions() {
+        const [camera, microphone, location] = await Promise.all([
+          permissionState("camera"), permissionState("microphone"), permissionState("geolocation")
+        ]);
+        return { camera, microphone, location };
+      }
+
+      async function inspectWebRtc() {
+        if (!window.RTCPeerConnection || !window.isSecureContext) return "غير متاح";
+        const peer = new RTCPeerConnection({ iceServers: [] });
+        let visible = false, hidden = false;
+        try {
+          peer.createDataChannel("naqaa-audit");
+          const completed = new Promise((resolve) => {
+            const timeout = setTimeout(resolve, 1200);
+            peer.onicecandidate = (event) => {
+              if (!event.candidate) { clearTimeout(timeout); resolve(); return; }
+              const candidate = event.candidate.candidate || "";
+              if (!/\btyp host\b/.test(candidate)) return;
+              const address = candidate.split(/\s+/)[4] || "";
+              if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(address) || address.includes(":")) visible = true;
+              else if (/\.local$/i.test(address)) hidden = true;
+            };
+          });
+          await peer.setLocalDescription(await peer.createOffer());
+          await completed;
+        } catch (_) { return "تعذر الفحص"; }
+        finally { peer.close(); }
+        return visible ? "مرشح محلي ظاهر" : hidden ? "مخفي عبر mDNS" : "لم يظهر عنوان محلي";
+      }
+
+      async function inspectNetwork() {
+        const https = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+        let responseMs = null;
+        if (navigator.onLine && ["http:","https:"].includes(location.protocol)) {
+          const started = performance.now();
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 1200);
+            const response = await fetch(location.href, { method: "HEAD", cache: "no-store", signal: controller.signal });
+            clearTimeout(timer);
+            if (response.ok) responseMs = Math.round(performance.now() - started);
+          } catch (_) { responseMs = null; }
+        }
+        const webrtc = await inspectWebRtc();
+        return { https, responseMs, webrtc, online: navigator.onLine };
+      }
+
+      function getPlatform() {
+        const ua = navigator.userAgent || "";
+        const platform = navigator.userAgentData && navigator.userAgentData.platform
+          ? navigator.userAgentData.platform
+          : navigator.platform || "غير معروف";
+        let browser = "متصفح غير معروف";
+        let match;
+        if ((match = ua.match(/Edg\/([\d.]+)/))) browser = "Edge " + match[1];
+        else if ((match = ua.match(/Firefox\/([\d.]+)/))) browser = "Firefox " + match[1];
+        else if ((match = ua.match(/Chrome\/([\d.]+)/))) browser = "Chromium " + match[1];
+        else if ((match = ua.match(/Version\/([\d.]+).*Safari/))) browser = "Safari " + match[1];
+        const dnt = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1";
+        return { platform, browser, dnt, gpc: navigator.globalPrivacyControl === true };
+      }
+
+      function setState(element, text, tone) {
+        element.textContent = text;
+        element.className = "tile-state " + tone;
+      }
+
+      function setPermission(id, stateValue) {
+        const node = $("#" + id);
+        node.textContent = stateValue === "granted" ? "ممنوح" : stateValue === "denied" ? "محظور" : stateValue === "prompt" ? "لم يُمنح" : stateValue;
+        node.className = stateValue === "granted" ? "danger" : stateValue === "prompt" ? "warn" : "";
+      }
+
+      function scoreResults(result) {
+        let score = 100;
+        if (!result.network.https) score -= 24;
+        if (result.network.webrtc === "مرشح محلي ظاهر") score -= 15;
+        if (result.clipboard.link && (result.clipboard.link.risky || result.clipboard.link.removed)) score -= 10;
+        ["camera","microphone","location"].forEach((key) => {
+          if (result.permissions[key] === "granted") score -= 7;
+          else if (result.permissions[key] === "غير مدعوم" || result.permissions[key] === "غير متاح") score -= 2;
+        });
+        return Math.max(0, Math.min(100, score));
+      }
+
+      function renderScan(result) {
+        state.scan = result;
+        const score = scoreResults(result);
+        $("#score-number").textContent = String(score);
+        $("#score-caption").textContent = score >= 85 ? "مؤشرات محلية جيدة؛ لا تعني ضمان الحماية." : score >= 65 ? "راجع الأذونات والاتصال." : "توجد مؤشرات تستحق المراجعة.";
+        $("#score-icon").textContent = score >= 85 ? "✓" : score >= 65 ? "!" : "×";
+        $("#scan-summary").hidden = false;
+
+        const storageTotal = result.storage.local + result.storage.session + result.storage.cache;
+        $("#storage-value").textContent = formatBytes(storageTotal);
+        $("#storage-detail").textContent = "نقاء: تخزين محلي + كاش مملوك للتطبيق" + (result.storage.originUsage === null ? "" : " · كامل النطاق تقريباً " + formatBytes(result.storage.originUsage));
+        setState($("#storage-state"), "يمكن مسح سجل نقاء فقط", "safe");
+
+        $("#clipboard-value").textContent = result.clipboard.state;
+        $("#clipboard-detail").textContent = result.clipboard.detail;
+        const clipTone = result.clipboard.link && result.clipboard.link.risky ? "danger" : result.clipboard.link && result.clipboard.link.removed ? "warn" : result.clipboard.link ? "safe" : "unknown";
+        setState($("#clipboard-state"), result.clipboard.link && result.clipboard.link.removed ? result.clipboard.link.removed + " معاملات تتبع" : "لم تُعدّل الحافظة", clipTone);
+        state.clipboardCandidate = result.clipboard.link && result.clipboard.link.removed && !result.clipboard.link.risky ? result.clipboard.link.clean : null;
+        $("#clipboard-clean").hidden = !state.clipboardCandidate;
+
+        $("#network-value").textContent = result.network.https ? "اتصال آمن" : "HTTP / ملف محلي";
+        $("#network-detail").textContent = (result.network.responseMs === null ? "استجابة الشبكة: غير متاحة" : "زمن نفس النطاق: " + result.network.responseMs + " مللي ثانية") + " · WebRTC: " + result.network.webrtc;
+        setState($("#network-state"), result.network.https ? "HTTPS/سياق محلي آمن" : "تجنّب إدخال بيانات حساسة", result.network.https ? "safe" : "warn");
+
+        setPermission("permission-camera", result.permissions.camera);
+        setPermission("permission-microphone", result.permissions.microphone);
+        setPermission("permission-location", result.permissions.location);
+
+        $("#system-platform").textContent = result.system.platform;
+        $("#system-detail").textContent = result.system.browser + " · " + (result.system.gpc ? "GPC مفعّل" : result.system.dnt ? "DNT مفعّل" : "لا توجد إشارة DNT/GPC") + " · تحديث المحرك غير قابل للتحقق من الصفحة";
+        setState($("#system-state"), result.system.dnt ? "إشارة خصوصية مفعّلة" : "إشارة الخصوصية اختيارية", result.system.dnt ? "safe" : "unknown");
+        $("#repair-all").disabled = false;
+      }
+
+      async function runFullScan() {
+        if ($("#scan-all").disabled) return;
+        const button = $("#scan-all");
+        const wrap = $("#orb-wrap");
+        const started = performance.now();
+        button.disabled = true;
+        wrap.classList.add("scanning");
+        $("#scan-kicker").textContent = "جارٍ فحص المؤشرات المحلية";
+        $("#orb-caption").textContent = "فحص متوازٍ";
+        $("#scan-summary").hidden = true;
+        let seconds = 3;
+        $("#orb-label").textContent = String(seconds);
+        const tick = setInterval(() => {
+          const elapsed = performance.now() - started;
+          seconds = Math.max(0, 3 - Math.floor(elapsed / 1000));
+          $("#orb-label").textContent = String(seconds || 1);
+          $("#orb-progress").style.strokeDashoffset = String(628 * Math.max(0, 1 - elapsed / 3000));
+        }, 80);
+
+        const checks = Promise.all([
+          withTimeout(inspectStorage(), 1400, { local: 0, session: 0, cache: 0, originUsage: null }),
+          withTimeout(inspectClipboard(), 900, { state: "انتهت مهلة الإذن", detail: "لم يُحفظ محتوى الحافظة.", link: null }),
+          withTimeout(inspectNetwork(), 1700, { https: location.protocol === "https:", responseMs: null, webrtc: "انتهت مهلة الفحص", online: navigator.onLine }),
+          withTimeout(inspectPermissions(), 1000, { camera: "غير متاح", microphone: "غير متاح", location: "غير متاح" }),
+          Promise.resolve(getPlatform())
+        ]);
+        try {
+          const [results] = await Promise.all([checks, new Promise((resolve) => setTimeout(resolve, Math.max(0, 3000 - (performance.now() - started))))]);
+          renderScan({ storage: results[0], clipboard: results[1], network: results[2], permissions: results[3], system: results[4] });
+          $("#scan-kicker").textContent = "اكتمل الفحص المحلي";
+          $("#scan-subtitle").textContent = "فُحصت مؤشرات المتصفح فقط؛ لم تُمسح ملفاتك ولم تُغيّر إعداداتك.";
+        } catch (error) {
+          notify("تعذر إكمال الفحص: " + error.message);
+        } finally {
+          clearInterval(tick);
+          $("#orb-progress").style.strokeDashoffset = "628";
+          $("#orb-label").textContent = "إعادة الفحص";
+          $("#orb-caption").textContent = "مؤشرات محلية";
+          button.disabled = false;
+          wrap.classList.remove("scanning");
+        }
+      }
+      $("#scan-all").addEventListener("click", runFullScan);
+
+      $("#clipboard-clean").addEventListener("click", async () => {
+        if (!state.clipboardCandidate) return;
+        try {
+          await navigator.clipboard.writeText(state.clipboardCandidate);
+          notify("نُسخ الرابط المنقّى إلى الحافظة.");
+        } catch (_) { notify("تعذر الكتابة إلى الحافظة؛ راجع إذن المتصفح."); }
+      });
+
+      function clearManagedData() {
+        let removedKeys = 0, removedCaches = 0;
+        const stores = [];
+        try { stores.push(window.localStorage); } catch (_) {}
+        try { stores.push(window.sessionStorage); } catch (_) {}
+        for (const storage of stores) {
+          try {
+            for (let index = storage.length - 1; index >= 0; index -= 1) {
+              const key = storage.key(index);
+              if (key && key.startsWith("naqaa-") && !key.startsWith("naqaa-shell")) {
+                storage.removeItem(key);
+                removedKeys += 1;
+              }
+            }
+          } catch (error) { console.warn("تعذر مسح تخزين نقاء:", error); }
+        }
+        return (async () => {
+          if ("caches" in window) {
+            for (const name of await caches.keys()) {
+              if (name.startsWith("naqaa-temp-")) {
+                if (await caches.delete(name)) removedCaches += 1;
+              }
+            }
+          }
+          state.history = [];
+          state.trackerTotal = 0;
+          renderHistory();
+          return { removedKeys, removedCaches };
+        })();
+      }
+
+      $("#storage-clear").addEventListener("click", async () => {
+        const result = await clearManagedData();
+        if (state.scan) {
+          state.scan.storage = await inspectStorage();
+          renderScan(state.scan);
+        }
+        notify("حُذف " + result.removedKeys + " من عناصر نقاء؛ بقيت ملفات العمل دون إنترنت.");
+      });
+
+      $("#repair-all").addEventListener("click", () => {
+        $("#clipboard-confirm-row").hidden = !state.clipboardCandidate;
+        $("#confirm-clipboard").checked = false;
+        $("#repair-result").textContent = "";
+        $("#repair-dialog").showModal();
+      });
+      $("#cancel-repair").addEventListener("click", () => $("#repair-dialog").close());
+      $("#confirm-repair").addEventListener("click", async () => {
+        const result = await clearManagedData();
+        let clipboardMessage = "";
+        if ($("#confirm-clipboard").checked && state.clipboardCandidate) {
+          try {
+            await navigator.clipboard.writeText(state.clipboardCandidate);
+            clipboardMessage = " ورُفع التتبع من نسخة الحافظة بموافقتك.";
+            state.clipboardCandidate = null;
+            $("#clipboard-clean").hidden = true;
+            if (state.scan) state.scan.clipboard = { state: "نُسخت النسخة المنقّاة", detail: "لم نعدّل الحافظة دون هذا التأكيد.", link: null };
+          } catch (_) { clipboardMessage = " تعذر تعديل الحافظة؛ لم يتأثر التنظيف المحلي."; }
+        }
+        if (state.scan) {
+          state.scan.storage = await inspectStorage();
+          renderScan(state.scan);
+        }
+        $("#repair-result").textContent = "انتهى التنظيف." + clipboardMessage + " حُفظت ملفات التطبيق اللازمة للعمل دون إنترنت.";
+        $("#repair-result").hidden = false;
+        notify("اكتمل تنظيف بيانات نقاء.");
+        setTimeout(() => { if ($("#repair-dialog").open) $("#repair-dialog").close(); }, 1200);
+      });
+
+      async function walkDirectory(directory, path, depth, files, budget) {
+        if (depth > 8) throw new Error("تجاوز المجلد عمق المسح الآمن.");
+        for await (const [name, handle] of directory.entries()) {
+          if (handle.kind === "directory") {
+            await walkDirectory(handle, path + name + "/", depth + 1, files, budget);
+          } else {
+            const file = await handle.getFile();
+            if (files.length >= 500 || budget.total + file.size > 250 * 1024 * 1024) throw new Error("تجاوز الفحص حد 500 ملف أو 250 ميغابايت.");
+            budget.total += file.size;
+            files.push({ name: path + name, handle, parent: directory, size: file.size, file });
+          }
+        }
+      }
+
+      $("#duplicate-scan").addEventListener("click", async () => {
+        if (!window.showDirectoryPicker || !crypto.subtle) {
+          notify("يتطلب فحص المجلد متصفحاً يدعم اختيار المجلد وHTTPS/localhost.");
+          return;
+        }
+        try {
+          const directory = await window.showDirectoryPicker({ mode: "readwrite" });
+          const files = [];
+          await walkDirectory(directory, "", 0, files, { total: 0 });
+          const hashes = new Map();
+          for (const entry of files) {
+            const digest = await crypto.subtle.digest("SHA-256", await entry.file.arrayBuffer());
+            const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+            const group = hashes.get(hash) || [];
+            group.push({ ...entry, hash });
+            hashes.set(hash, group);
+          }
+          state.duplicateCandidates = [];
+          const output = $("#duplicate-output");
+          output.replaceChildren();
+          for (const group of hashes.values()) {
+            if (group.length < 2) continue;
+            group.slice(1).forEach((entry) => {
+              const candidate = { ...entry, selected: false };
+              state.duplicateCandidates.push(candidate);
+              const row = document.createElement("label");
+              row.className = "duplicate-row";
+              const checkbox = document.createElement("input");
+              checkbox.type = "checkbox";
+              checkbox.addEventListener("change", () => {
+                candidate.selected = checkbox.checked;
+                $("#duplicate-delete").hidden = !state.duplicateCandidates.some((item) => item.selected);
+              });
+              row.append(checkbox, document.createTextNode(" نسخة مكررة: " + candidate.name + " (الأصل المحفوظ: " + group[0].name + ")"));
+              output.appendChild(row);
+            });
+          }
+          if (!state.duplicateCandidates.length) {
+            const row = document.createElement("div");
+            row.className = "duplicate-row";
+            row.textContent = "لم تُكتشف ملفات متطابقة ضمن المجلد المحدد.";
+            output.appendChild(row);
+          }
+          $("#duplicate-delete").hidden = !state.duplicateCandidates.some((item) => item.selected);
+          notify("اكتمل فحص " + files.length + " ملفاً محلياً.");
+        } catch (error) {
+          if (error.name !== "AbortError") notify(error.message || "تعذر فحص المجلد.");
+        }
+      });
+
+      $("#duplicate-delete").addEventListener("click", async () => {
+        const selected = state.duplicateCandidates.filter((entry) => entry.selected);
+        if (!selected.length) return;
+        const count = selected.length;
+        if (!window.confirm("سيُحذف " + count + " ملفاً إضافياً متطابقاً نهائياً. لن تُحذف النسخة الأولى من كل مجموعة. هل تريد المتابعة؟")) return;
+        let deleted = 0, failed = 0;
+        for (const entry of selected) {
+          try {
+            const file = await entry.handle.getFile();
+            const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+            const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+            if (hash !== entry.hash) {
+              failed += 1;
+              continue;
+            }
+            await entry.parent.removeEntry(entry.name.split("/").pop());
+            deleted += 1;
+          } catch (_) { failed += 1; }
+        }
+        state.duplicateCandidates = [];
+        $("#duplicate-delete").hidden = true;
+        $("#duplicate-output").replaceChildren();
+        const summary = document.createElement("div");
+        summary.className = "duplicate-row";
+        summary.textContent = "حُذف " + deleted + " ملف مكرر" + (failed ? "؛ تعذر حذف " + failed : "") + ". أعد الفحص لتحديث القائمة.";
+        $("#duplicate-output").appendChild(summary);
+        notify("حُذف " + deleted + " ملف مكرر" + (failed ? "؛ تعذر حذف " + failed : "") + ".");
+      });
+
+      const manifest = {
+        name: "نَـقَـاء | مساحة أمانك الرقمي",
+        short_name: "نقاء",
+        lang: "ar",
+        dir: "rtl",
+        start_url: new URL("./index.html", location.href).href,
+        scope: new URL("./", location.href).href,
+        display: "standalone",
+        background_color: "#060913",
+        theme_color: "#060913",
+        icons: [{ src: new URL("./logo.png", location.href).href, sizes: "1024x1024", type: "image/png", purpose: "any" }]
+      };
+      const manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      $("#app-manifest").href = manifestUrl;
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("تعذر تسجيل Service Worker:", error));
+      }
+
+      updateConnectivity();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>

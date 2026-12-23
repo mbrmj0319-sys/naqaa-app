@@ -1,8 +1,8 @@
 [{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.shaherhussein.naqaa",
-    "sha256_cert_fingerprints": ["17:0D:DC:67:93:75:BB:5D:ED:8E:9E:B2:67:B6:DB:FB:93:7B:59:6E:54:E1:C2:C2:9B:45:D2:E3:B0:36:8B:5A"]
-  }
-}]
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.shaherhussein.naqaa",
+        "sha256_cert_fingerprints": ["35:B5:56:1C:9A:13:54:89:10:04:49:EB:7A:DA:DD:21:7F:29:40:00:B5:D7:90:04:18:73:42:22:4F:74:1B:66"]
+      }
+    }]

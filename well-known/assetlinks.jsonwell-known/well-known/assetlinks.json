@@ -1,8 +1,0 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.shaherhussein.naqaa",
-    "sha256_cert_fingerprints": ["17:0D:DC:67:93:75:BB:5D:ED:8E:9E:B2:67:B6:DB:FB:93:7B:59:6E:54:E1:C2:C2:9B:45:D2:E3:B0:36:8B:5A"]
-  }
-}]
